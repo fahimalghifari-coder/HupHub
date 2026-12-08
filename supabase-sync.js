@@ -1,5 +1,5 @@
 (function () {
-    var SUPABASE_URL = "https://xqqtmobokznusgzaccas.supabase.co/rest/v1/";
+    var SUPABASE_URL = "https://xqqtmobokznusgzaccas.supabase.co";
     var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_QvXoQeKxT1SRtUWUiECg4Q_El8MIZV0";
 
     function isConfigured() {
