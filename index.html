@@ -2574,6 +2574,9 @@
                 state.posts.unshift(newPost);
                 awardXp(10);
                 saveStorage();
+                if (window.huphubBridge && typeof window.huphubBridge.savePost === "function") {
+    window.huphubBridge.savePost(newPost);
+}
                 closeCreateHub();
                 refreshUserStatsUI();
                 goToView("home");
@@ -2662,6 +2665,9 @@
                 reader.onload = function (ev) {
                     me.photoUrl = ev && ev.target ? ev.target.result : "";
                     saveStorage();
+                    if (window.huphubBridge && typeof window.huphubBridge.syncProfile === "function") {
+    window.huphubBridge.syncProfile(me);
+}
                     syncAllAvatars();
                     goToView(currentView);
                     toast("Foto profil disinkronkan ke seluruh tampilan.");
@@ -2673,6 +2679,9 @@
                 if (!me) return;
                 me.photoUrl = "";
                 saveStorage();
+                if (window.huphubBridge && typeof window.huphubBridge.syncProfile === "function") {
+    window.huphubBridge.syncProfile(me);
+}
                 syncAllAvatars();
                 goToView(currentView);
                 toast("Foto profil dikembalikan ke inisial.");
@@ -2692,6 +2701,9 @@
                 if (safeName) me.name = safeName;
                 me.bio = bioCheck.text;
                 saveStorage();
+                if (window.huphubBridge && typeof window.huphubBridge.syncProfile === "function") {
+    window.huphubBridge.syncProfile(me);
+}
                 refreshUserStatsUI();
                 goToView(currentView);
                 closeEditProfile();
