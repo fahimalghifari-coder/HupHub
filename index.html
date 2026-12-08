@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id" data-theme="light">
 <head>
@@ -6,12 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HupHub — Connect. Learn. Explore.</title>
     <style>
-        /* ==========================================================================
-           1. DESIGN TOKENS — HYBRID LIQUID GLASS + MINIMAL SOCIAL
-           Palet Utama: Violet (#7775F8), Blue (#5799F8), Teal (#45C6C0), Lavender (#A78BFA)
-           Light Mode: Bg #F6F7FB, Surface #FFFFFF
-           Dark Mode: Bg #10121B, Surface #191D2A, Border #292E40, Text #F1F2FA
-           ========================================================================== */
         :root {
             --violet: #7775F8;
             --blue: #5799F8;
@@ -19,14 +12,13 @@
             --lavender: #A78BFA;
 
             --bg: #F6F7FB;
-            --bg-accent-1: rgba(119, 117, 248, 0.14);
-            --bg-accent-2: rgba(87, 153, 248, 0.13);
-            --bg-accent-3: rgba(69, 198, 192, 0.12);
+            --bg-accent-1: rgba(119, 117, 248, 0.12);
+            --bg-accent-2: rgba(87, 153, 248, 0.11);
+            --bg-accent-3: rgba(69, 198, 192, 0.10);
 
             --surface: #FFFFFF;
             --surface-2: #F9FAFF;
-            --glass: rgba(255, 255, 255, 0.74);
-            --glass-strong: rgba(255, 255, 255, 0.86);
+            --glass: rgba(255, 255, 255, 0.86);
             --glass-border: rgba(119, 117, 248, 0.22);
 
             --text: #141726;
@@ -39,9 +31,9 @@
             --input-color: #162033;
             --input-placeholder: #5C6B84;
 
-            --shadow-glass: 0 18px 46px rgba(24, 30, 62, 0.08);
-            --shadow-card: 0 6px 22px rgba(20, 23, 38, 0.05);
-            --shadow-cta: 0 10px 24px rgba(119, 117, 248, 0.28);
+            --shadow-glass: 0 14px 32px rgba(24, 30, 62, 0.08);
+            --shadow-card: 0 4px 16px rgba(20, 23, 38, 0.05);
+            --shadow-cta: 0 8px 20px rgba(119, 117, 248, 0.25);
 
             --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -49,14 +41,13 @@
 
         [data-theme="dark"] {
             --bg: #10121B;
-            --bg-accent-1: rgba(119, 117, 248, 0.17);
-            --bg-accent-2: rgba(87, 153, 248, 0.13);
-            --bg-accent-3: rgba(69, 198, 192, 0.11);
+            --bg-accent-1: rgba(119, 117, 248, 0.15);
+            --bg-accent-2: rgba(87, 153, 248, 0.12);
+            --bg-accent-3: rgba(69, 198, 192, 0.10);
 
             --surface: #191D2A;
             --surface-2: #1F2434;
-            --glass: rgba(25, 29, 42, 0.78);
-            --glass-strong: rgba(25, 29, 42, 0.90);
+            --glass: rgba(25, 29, 42, 0.88);
             --glass-border: rgba(167, 139, 250, 0.24);
 
             --text: #F1F2FA;
@@ -69,14 +60,11 @@
             --input-color: #F1F2FA;
             --input-placeholder: #8F99B8;
 
-            --shadow-glass: 0 20px 52px rgba(0, 0, 0, 0.42);
-            --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.28);
-            --shadow-cta: 0 10px 26px rgba(119, 117, 248, 0.36);
+            --shadow-glass: 0 16px 36px rgba(0, 0, 0, 0.38);
+            --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.25);
+            --shadow-cta: 0 8px 22px rgba(119, 117, 248, 0.32);
         }
 
-        /* ==========================================================================
-           2. RESET & BASE LAYOUT
-           ========================================================================== */
         *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
@@ -91,7 +79,6 @@
             line-height: 1.5;
             -webkit-font-smoothing: antialiased;
             overflow-x: hidden;
-            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
         body {
@@ -99,7 +86,6 @@
                 radial-gradient(circle at 12% 10%, var(--bg-accent-1), transparent 42%),
                 radial-gradient(circle at 88% 14%, var(--bg-accent-2), transparent 44%),
                 radial-gradient(circle at 52% 94%, var(--bg-accent-3), transparent 46%);
-            background-attachment: fixed;
         }
 
         h1, h2, h3, h4, .brand-title {
@@ -116,6 +102,7 @@
             border: none;
             background: none;
             color: inherit;
+            touch-action: manipulation;
         }
 
         button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
@@ -127,13 +114,10 @@
             display: none !important;
         }
 
-        /* ==========================================================================
-           3. LIQUID GLASS & SOLID SURFACE COMPONENTS
-           ========================================================================== */
         .glass-panel {
             background: var(--glass);
-            backdrop-filter: blur(22px) saturate(155%);
-            -webkit-backdrop-filter: blur(22px) saturate(155%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid var(--glass-border);
             box-shadow: var(--shadow-glass);
         }
@@ -159,7 +143,7 @@
             padding: 12px 22px;
             font-size: 14px;
             box-shadow: var(--shadow-cta);
-            transition: transform 0.16s ease, filter 0.16s ease;
+            transition: transform 0.14s ease, filter 0.14s ease;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -183,7 +167,7 @@
             border-radius: 999px;
             padding: 9px 15px;
             font-size: 13px;
-            transition: background-color 0.16s ease, transform 0.14s ease;
+            transition: background-color 0.14s ease;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -223,7 +207,7 @@
             border-radius: 18px;
             padding: 12px 15px;
             font-size: 14px;
-            transition: background-color 0.18s ease, border-color 0.18s ease;
+            transition: background-color 0.14s ease, border-color 0.14s ease;
         }
 
         .field-input::placeholder {
@@ -279,10 +263,9 @@
             color: var(--teal);
         }
 
-        /* ==========================================================================
-           4. AUTH SCREEN (CARD MELENGKUNG 38PX SEMI-TRANSPARAN)
-           ========================================================================== */
         #auth-screen {
+            position: relative;
+            z-index: 10;
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -291,6 +274,8 @@
         }
 
         .auth-card {
+            position: relative;
+            z-index: 11;
             width: 100%;
             max-width: 448px;
             border-radius: 38px;
@@ -335,13 +320,13 @@
             font-size: 13px;
             font-weight: 700;
             color: var(--text-sub);
-            transition: all 0.18s ease;
+            transition: all 0.14s ease;
         }
 
         .auth-tab-btn.active {
             background: linear-gradient(135deg, var(--violet), var(--blue));
             color: #FFFFFF;
-            box-shadow: 0 6px 16px rgba(119, 117, 248, 0.28);
+            box-shadow: 0 4px 12px rgba(119, 117, 248, 0.25);
         }
 
         .strength-bar {
@@ -356,7 +341,7 @@
             height: 100%;
             width: 0%;
             border-radius: 999px;
-            transition: width 0.25s ease, background-color 0.25s ease;
+            transition: width 0.2s ease, background-color 0.2s ease;
         }
 
         .teen-box {
@@ -396,9 +381,6 @@
             color: #FCA5A5;
         }
 
-        /* ==========================================================================
-           5. APP SHELL — MOBILE FIRST, TABLET & DESKTOP
-           ========================================================================== */
         #app-shell {
             min-height: 100vh;
             padding-bottom: 84px;
@@ -417,11 +399,7 @@
             border-bottom-right-radius: 24px;
         }
 
-        .desktop-sidebar {
-            display: none;
-        }
-
-        .desktop-rightrail {
+        .desktop-sidebar, .desktop-rightrail {
             display: none;
         }
 
@@ -433,13 +411,13 @@
         }
 
         .view-slide {
-            animation: slideFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: slideFadeIn 0.18s ease-out;
         }
 
         @keyframes slideFadeIn {
             from {
                 opacity: 0;
-                transform: translateY(10px);
+                transform: translateY(6px);
             }
             to {
                 opacity: 1;
@@ -499,7 +477,6 @@
             }
         }
 
-        /* Sidebar Navigation */
         .nav-item-btn {
             width: 100%;
             display: flex;
@@ -510,7 +487,7 @@
             font-size: 14px;
             font-weight: 600;
             color: var(--text-sub);
-            transition: all 0.16s ease;
+            transition: all 0.14s ease;
             text-align: left;
         }
 
@@ -525,7 +502,6 @@
             font-weight: 800;
         }
 
-        /* Mobile Bottom Navigation */
         .mobile-bottom-nav {
             position: fixed;
             bottom: 10px;
@@ -572,9 +548,6 @@
             margin: 0 auto;
         }
 
-        /* ==========================================================================
-           6. AVATAR, STORIES, FEED, FLASHCARDS, QUIZ, COMMUNITIES & DM
-           ========================================================================== */
         .avatar-circle {
             border-radius: 999px;
             display: inline-flex;
@@ -684,7 +657,7 @@
             font-size: 12.5px;
             font-weight: 700;
             color: var(--text-sub);
-            transition: background-color 0.15s ease, color 0.15s ease;
+            transition: background-color 0.14s ease, color 0.14s ease;
         }
 
         .act-btn:hover {
@@ -700,30 +673,13 @@
             color: var(--violet);
         }
 
-        /* Flashcard 3D Flip */
         .flashcard-scene {
-            perspective: 1000px;
             min-height: 170px;
             cursor: pointer;
         }
 
-        .flashcard-inner {
-            position: relative;
-            width: 100%;
-            min-height: 170px;
-            transform-style: preserve-3d;
-            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .flashcard-scene.flipped .flashcard-inner {
-            transform: rotateY(180deg);
-        }
-
         .flashcard-face {
-            position: absolute;
-            inset: 0;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
+            min-height: 170px;
             border-radius: 22px;
             padding: 20px;
             display: flex;
@@ -736,11 +692,9 @@
         }
 
         .flashcard-face.back {
-            transform: rotateY(180deg);
             background: linear-gradient(135deg, rgba(119, 117, 248, 0.10), rgba(69, 198, 192, 0.12));
         }
 
-        /* Integrated DM Layout */
         .dm-grid {
             display: grid;
             grid-template-columns: 1fr;
@@ -789,13 +743,11 @@
             border-bottom-left-radius: 5px;
         }
 
-        /* Modals & Toast */
         .modal-backdrop {
             position: fixed;
             inset: 0;
             z-index: 60;
             background: rgba(10, 12, 22, 0.56);
-            backdrop-filter: blur(8px);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -809,7 +761,6 @@
             overflow-y: auto;
             border-radius: 30px;
             padding: 22px;
-            animation: slideFadeIn 0.2s ease;
         }
 
         .hub-path-grid {
@@ -851,7 +802,7 @@
             color: #FFFFFF;
             background: #191D2A;
             border: 1px solid rgba(167, 139, 250, 0.45);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
             white-space: nowrap;
             max-width: 92vw;
             overflow: hidden;
@@ -866,9 +817,6 @@
     </style>
 </head>
 <body>
-    <!-- ======================================================================
-         AUTH SCREEN (LOGIN & REGISTER — ZERO-STATE ONBOARDING)
-         ====================================================================== -->
     <section id="auth-screen">
         <div class="auth-card glass-panel">
             <div class="auth-header-top">
@@ -908,7 +856,6 @@
 
             <div id="auth-error-box" class="auth-alert hidden" role="alert"></div>
 
-            <!-- Form Login -->
             <form id="login-form" onsubmit="window.app.handleLogin(event)">
                 <div class="field-group">
                     <label class="field-label" for="login-identifier">Email atau @Username</label>
@@ -926,7 +873,6 @@
                 <button type="submit" id="login-submit-btn" class="btn-primary" style="width: 100%; margin-top: 6px;">Masuk ke HupHub</button>
             </form>
 
-            <!-- Form Register -->
             <form id="register-form" class="hidden" onsubmit="window.app.handleRegister(event)">
                 <div class="field-group">
                     <label class="field-label" for="reg-name">Nama Lengkap</label>
@@ -963,11 +909,7 @@
         </div>
     </section>
 
-    <!-- ======================================================================
-         MAIN APPLICATION SHELL (AFTER LOGIN)
-         ====================================================================== -->
     <div id="app-shell" class="hidden">
-        <!-- Mobile Top Header -->
         <header class="mobile-header glass-panel">
             <div style="display: flex; align-items: center; gap: 9px; min-width: 0;">
                 <svg class="hh-logo-svg" width="32" height="32" viewBox="0 0 100 100" aria-label="Logo HupHub">
@@ -996,7 +938,6 @@
             </div>
         </header>
 
-        <!-- Desktop Left Sidebar -->
         <aside class="desktop-sidebar glass-panel">
             <div>
                 <div style="display: flex; align-items: center; gap: 11px; padding: 4px 6px 18px;">
@@ -1065,9 +1006,7 @@
             </div>
         </aside>
 
-        <!-- Center Content Area -->
         <main class="main-container">
-            <!-- VIEW 1: HOME -->
             <section id="view-home" class="view-slide">
                 <div class="solid-card" style="padding: 14px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
                     <div style="display: flex; align-items: center; gap: 10px;">
@@ -1094,14 +1033,10 @@
                     </div>
                 </div>
 
-                <!-- Stories Bar -->
                 <div id="stories-bar" class="stories-strip"></div>
-
-                <!-- Feed Container -->
                 <div id="feed-list"></div>
             </section>
 
-            <!-- VIEW 2: EXPLORE -->
             <section id="view-explore" class="view-slide hidden">
                 <div class="solid-card" style="padding: 16px; margin-bottom: 14px;">
                     <h1 style="font-size: 18px; font-weight: 800; margin-bottom: 10px;">Explore</h1>
@@ -1122,7 +1057,6 @@
                 <div id="explore-results-list"></div>
             </section>
 
-            <!-- VIEW 3: LEARN (FLASHCARDS & INTERACTIVE QUIZ) -->
             <section id="view-learn" class="view-slide hidden">
                 <div class="solid-card" style="padding: 16px; margin-bottom: 14px;">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
@@ -1137,7 +1071,6 @@
                     </div>
                 </div>
 
-                <!-- Flashcards -->
                 <div class="solid-card" style="padding: 16px; margin-bottom: 14px;">
                     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
                         <h2 style="font-size: 15px; font-weight: 800;">Flashcards (Klik kartu untuk membalik)</h2>
@@ -1145,15 +1078,13 @@
                     </div>
 
                     <div id="flashcard-box" class="flashcard-scene" onclick="window.app.flipFlashcard()">
-                        <div class="flashcard-inner">
-                            <div class="flashcard-face">
-                                <span class="badge-tag" style="margin-bottom: 8px;">Pertanyaan</span>
-                                <div id="fc-front-text" style="font-size: 16px; font-weight: 800;"></div>
-                            </div>
-                            <div class="flashcard-face back">
-                                <span class="badge-tag teal" style="margin-bottom: 8px;">Jawaban</span>
-                                <div id="fc-back-text" style="font-size: 14.5px; font-weight: 700;"></div>
-                            </div>
+                        <div id="fc-front-face" class="flashcard-face">
+                            <span class="badge-tag" style="margin-bottom: 8px;">Pertanyaan</span>
+                            <div id="fc-front-text" style="font-size: 16px; font-weight: 800;"></div>
+                        </div>
+                        <div id="fc-back-face" class="flashcard-face back hidden">
+                            <span class="badge-tag teal" style="margin-bottom: 8px;">Jawaban</span>
+                            <div id="fc-back-text" style="font-size: 14.5px; font-weight: 700;"></div>
                         </div>
                     </div>
 
@@ -1164,7 +1095,6 @@
                     </div>
                 </div>
 
-                <!-- Interactive Quiz -->
                 <div class="solid-card" style="padding: 16px;">
                     <h2 style="font-size: 15px; font-weight: 800; margin-bottom: 8px;">Kuis Interaktif (+25 XP)</h2>
                     <p id="quiz-question" style="font-size: 14px; font-weight: 700; margin-bottom: 12px;"></p>
@@ -1173,7 +1103,6 @@
                 </div>
             </section>
 
-            <!-- VIEW 4: COMMUNITIES & CHANNELS -->
             <section id="view-communities" class="view-slide hidden">
                 <div class="solid-card" style="padding: 16px; margin-bottom: 14px;">
                     <h1 style="font-size: 18px; font-weight: 800; margin-bottom: 4px;">Communities</h1>
@@ -1195,7 +1124,6 @@
                 </div>
             </section>
 
-            <!-- VIEW 5: MESSAGES (DIRECT MESSAGES) -->
             <section id="view-messages" class="view-slide hidden">
                 <div class="solid-card" style="padding: 16px;">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
@@ -1232,7 +1160,6 @@
                 </div>
             </section>
 
-            <!-- VIEW 6: NOTIFICATIONS -->
             <section id="view-notifications" class="view-slide hidden">
                 <div class="solid-card" style="padding: 16px;">
                     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
@@ -1243,7 +1170,6 @@
                 </div>
             </section>
 
-            <!-- VIEW 7: PROFILE -->
             <section id="view-profile" class="view-slide hidden">
                 <div class="solid-card" style="padding: 18px; margin-bottom: 14px;">
                     <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
@@ -1312,7 +1238,6 @@
             </section>
         </main>
 
-        <!-- Desktop Right Rail -->
         <aside class="desktop-rightrail">
             <div class="solid-card" style="padding: 16px;">
                 <div style="font-size: 13px; font-weight: 800; margin-bottom: 8px;">Status Akun &amp; Server</div>
@@ -1334,7 +1259,6 @@
         </aside>
     </div>
 
-    <!-- Mobile Bottom Navigation -->
     <nav id="mobile-bottom-nav" class="mobile-bottom-nav glass-panel hidden" aria-label="Navigasi Mobile">
         <button type="button" class="m-nav-btn active" data-nav="home" onclick="window.app.goToView('home')">
             <span>&#127968;</span><span>Home</span>
@@ -1351,9 +1275,6 @@
         </button>
     </nav>
 
-    <!-- ======================================================================
-         MODAL 1: CREATE HUB (3 PATHS: POST, LEARNING, PROJECT)
-         ====================================================================== -->
     <div id="modal-create-hub" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="hub-modal-title">
         <div class="modal-card glass-panel">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;">
@@ -1390,7 +1311,6 @@
                 </button>
             </div>
 
-            <!-- Synchronized Author Preview Bar -->
             <div class="solid-card" style="padding: 10px 12px; border-radius: 18px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
                 <div style="display: flex; align-items: center; gap: 9px; min-width: 0;">
                     <div id="hub-author-avatar" class="avatar-circle" style="width: 34px; height: 34px; font-size: 13px;">U</div>
@@ -1431,9 +1351,6 @@
         </div>
     </div>
 
-    <!-- ======================================================================
-         MODAL 2: EDIT PROFILE & PHOTO SYNC
-         ====================================================================== -->
     <div id="modal-edit-pf" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-pf-title">
         <div class="modal-card glass-panel">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
@@ -1466,13 +1383,9 @@
         </div>
     </div>
 
-    <!-- Toast Notification -->
     <div id="toast-box" class="toast-banner hidden" role="status" aria-live="polite"></div>
 
     <script>
-        /* ==========================================================================
-           AUTO SVG FAVICON INJECTION
-           ========================================================================== */
         (function injectSvgFavicon() {
             try {
                 var svgMarkup =
@@ -1492,14 +1405,9 @@
                 }
                 link.type = "image/svg+xml";
                 link.href = "data:image/svg+xml," + encodeURIComponent(svgMarkup);
-            } catch (err) {
-                // Abaikan jika lingkungan membatasi akses link icon
-            }
+            } catch (err) {}
         })();
 
-        /* ==========================================================================
-           MAIN APPLICATION CONTROLLER (100% SELF-CONTAINED)
-           ========================================================================== */
         window.app = (function () {
             var STORAGE_KEY = "huphub_standalone_v1";
             var LOCKOUT_MS = 30000;
@@ -1546,10 +1454,10 @@
             var activeHubPath = "post";
             var hubPhotoData = "";
             var fcIndex = 0;
+            var fcFlipped = false;
             var quizIndex = 0;
             var toastTimer = null;
 
-            /* ---------- Utilities & Safety ---------- */
             function esc(str) {
                 return String(str == null ? "" : str)
                     .replace(/&/g, "&amp;")
@@ -1590,9 +1498,7 @@
             function saveStorage() {
                 try {
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                } catch (err) {
-                    // Fallback aman jika kuota penyimpanan penuh
-                }
+                } catch (err) {}
             }
 
             function loadStorage() {
@@ -1649,7 +1555,6 @@
                 refreshUserStatsUI();
             }
 
-            /* ---------- Centralized Avatar Renderer & Sync ---------- */
             function renderAvatarElement(el, userObj, fallbackName) {
                 if (!el) return;
                 var label = (userObj && userObj.name) ? userObj.name : (fallbackName || "U");
@@ -1686,7 +1591,6 @@
                 if (hubHandle) hubHandle.textContent = me.handle;
             }
 
-            /* ---------- Theme ---------- */
             function applyTheme() {
                 var isDark = state.theme === "dark";
                 document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
@@ -1707,7 +1611,6 @@
                 applyTheme();
             }
 
-            /* ---------- Authentication & Zero-State Account ---------- */
             function showAuthError(msg) {
                 var box = document.getElementById("auth-error-box");
                 if (!box) return;
@@ -1856,7 +1759,6 @@
                     return;
                 }
 
-                // Kebebasan penuh pembuatan kata sandi: hanya memastikan tidak kosong
                 if (!rawPw || rawPw.length < 1) {
                     showAuthError("Kata sandi tidak boleh kosong.");
                     return;
@@ -1912,7 +1814,6 @@
                 goToView(currentView || "home");
             }
 
-            /* ---------- Navigation & View Rendering ---------- */
             function goToView(viewName) {
                 currentView = viewName || "home";
                 var views = ["home", "explore", "learn", "communities", "messages", "notifications", "profile"];
@@ -1978,7 +1879,6 @@
                 if (teenBadge) teenBadge.classList.toggle("hidden", !me.teenMode);
             }
 
-            /* ---------- Home Feed & Interactions ---------- */
             function setFeedTab(tab) {
                 feedTab = tab === "following" ? "following" : "for-you";
                 var t1 = document.getElementById("feed-tab-for-you");
@@ -2110,4 +2010,763 @@
             function toggleLike(postId) {
                 var p = findPostById(postId);
                 if (!p || !me) return;
-   
+                p.likes = Array.isArray(p.likes) ? p.likes : [];
+                var idx = p.likes.indexOf(me.handle);
+                if (idx === -1) {
+                    p.likes.push(me.handle);
+                    if (p.handle !== me.handle) pushNotification(p.handle, me.name + " menyukai postinganmu.");
+                } else {
+                    p.likes.splice(idx, 1);
+                }
+                saveStorage();
+                renderFeed();
+            }
+
+            function focusComment(postId) {
+                var inp = document.getElementById("cmt-input-" + postId);
+                if (inp) inp.focus();
+            }
+
+            function addComment(e, postId) {
+                e.preventDefault();
+                var p = findPostById(postId);
+                if (!p || !me) return;
+                var inp = document.getElementById("cmt-input-" + postId);
+                if (!inp) return;
+                var res = checkSafety(inp.value);
+                if (!res.ok || !res.text) {
+                    toast(res.reason || "Komentar tidak boleh kosong.", true);
+                    return;
+                }
+                p.comments = Array.isArray(p.comments) ? p.comments : [];
+                p.comments.push({ handle: me.handle, user: me.name, text: res.text });
+                inp.value = "";
+                if (p.handle !== me.handle) pushNotification(p.handle, me.name + " mengomentari postinganmu.");
+                saveStorage();
+                renderFeed();
+                toast("Komentar terkirim.");
+            }
+
+            function toggleSave(postId) {
+                if (!me) return;
+                me.savedPosts = Array.isArray(me.savedPosts) ? me.savedPosts : [];
+                var idx = me.savedPosts.indexOf(postId);
+                if (idx === -1) {
+                    me.savedPosts.push(postId);
+                    toast("Disimpan ke koleksi.");
+                } else {
+                    me.savedPosts.splice(idx, 1);
+                    toast("Dihapus dari tersimpan.");
+                }
+                saveStorage();
+                renderFeed();
+            }
+
+            function toggleFollow(targetHandle) {
+                if (!me || targetHandle === me.handle) return;
+                var target = findUser(targetHandle);
+                if (!target) return;
+                me.following = Array.isArray(me.following) ? me.following : [];
+                target.followers = Array.isArray(target.followers) ? target.followers : [];
+
+                var idx = me.following.indexOf(targetHandle);
+                if (idx === -1) {
+                    me.following.push(targetHandle);
+                    if (target.followers.indexOf(me.handle) === -1) target.followers.push(me.handle);
+                    pushNotification(targetHandle, me.name + " mulai mengikutimu.");
+                    toast("Mengikuti " + target.name);
+                } else {
+                    me.following.splice(idx, 1);
+                    var fIdx = target.followers.indexOf(me.handle);
+                    if (fIdx !== -1) target.followers.splice(fIdx, 1);
+                    toast("Berhenti mengikuti " + target.name);
+                }
+                saveStorage();
+                refreshUserStatsUI();
+                renderFeed();
+                renderExplore();
+            }
+
+            function blockUser(targetHandle) {
+                if (!me || targetHandle === me.handle) return;
+                me.blocked = Array.isArray(me.blocked) ? me.blocked : [];
+                if (me.blocked.indexOf(targetHandle) === -1) me.blocked.push(targetHandle);
+                saveStorage();
+                refreshUserStatsUI();
+                renderFeed();
+                renderExplore();
+                toast("Pengguna " + targetHandle + " diblokir.");
+            }
+
+            function unblockUser(targetHandle) {
+                if (!me || !Array.isArray(me.blocked)) return;
+                var idx = me.blocked.indexOf(targetHandle);
+                if (idx !== -1) me.blocked.splice(idx, 1);
+                saveStorage();
+                renderProfileTab();
+                toast("Blokir " + targetHandle + " dibuka.");
+            }
+
+            function filterExploreTopic(topic) {
+                var inp = document.getElementById("explore-search");
+                if (inp) inp.value = topic;
+                renderExplore();
+            }
+
+            function renderExplore() {
+                if (!me) return;
+                var qEl = document.getElementById("explore-search");
+                var q = (qEl ? qEl.value : "").trim().toLowerCase();
+
+                var usersBox = document.getElementById("explore-users-list");
+                var peers = otherUsers().filter(function (u) {
+                    if (!q) return true;
+                    return u.name.toLowerCase().indexOf(q) !== -1 || u.handle.toLowerCase().indexOf(q) !== -1 || (u.bio || "").toLowerCase().indexOf(q) !== -1;
+                });
+
+                if (usersBox) {
+                    if (!peers.length) {
+                        usersBox.innerHTML = '<div style="font-size: 12.5px; color: var(--text-sub);">Belum ada pengguna lain terdaftar di Server ID-1.</div>';
+                    } else {
+                        var uHtml = "";
+                        for (var i = 0; i < peers.length; i++) {
+                            var u = peers[i];
+                            var isF = Array.isArray(me.following) && me.following.indexOf(u.handle) !== -1;
+                            uHtml += '<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">' +
+                                '<div style="display: flex; align-items: center; gap: 10px; min-width: 0;">' +
+                                buildAvatarHtml(u, u.name, 38, 14) +
+                                '<div style="min-width: 0;"><div style="font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">' + esc(u.name) + '</div>' +
+                                '<div style="font-size: 11px; color: var(--text-sub);">' + esc(u.handle) + ' &bull; Lv.' + (u.level || 1) + '</div></div></div>' +
+                                '<div style="display: flex; gap: 6px;">' +
+                                '<button type="button" class="btn-pastel" style="padding: 6px 11px; font-size: 11.5px;" onclick="window.app.toggleFollow(\'' + esc(u.handle) + '\')">' + (isF ? "Mengikuti" : "Follow") + '</button>' +
+                                '<button type="button" class="btn-pastel" style="padding: 6px 10px; font-size: 11.5px;" onclick="window.app.openDmWith(\'' + esc(u.handle) + '\')">DM</button>' +
+                                '</div></div>';
+                        }
+                        usersBox.innerHTML = uHtml;
+                    }
+                }
+
+                var resBox = document.getElementById("explore-results-list");
+                if (resBox) {
+                    var matchedPosts = state.posts.filter(function (p) {
+                        if (Array.isArray(me.blocked) && me.blocked.indexOf(p.handle) !== -1) return false;
+                        if (!q) return true;
+                        return (p.title || "").toLowerCase().indexOf(q) !== -1 ||
+                            (p.body || "").toLowerCase().indexOf(q) !== -1 ||
+                            (p.topic || "").toLowerCase().indexOf(q) !== -1;
+                    });
+                    if (!matchedPosts.length) {
+                        resBox.innerHTML = '<div class="solid-card" style="padding: 18px; text-align: center; font-size: 12.5px; color: var(--text-sub);">Belum ada konten yang cocok.</div>';
+                    } else {
+                        var pHtml = "";
+                        for (var k = 0; k < matchedPosts.length; k++) {
+                            var pt = matchedPosts[k];
+                            var ptAcc = findUser(pt.handle) || (pt.handle === me.handle ? me : null);
+                            pHtml += '<div class="solid-card" style="padding: 14px; margin-bottom: 10px;">' +
+                                '<div style="display: flex; align-items: center; gap: 9px; margin-bottom: 6px;">' +
+                                buildAvatarHtml(ptAcc, pt.author, 30, 11) +
+                                '<span style="font-size: 12.5px; font-weight: 800;">' + esc(pt.author) + '</span>' +
+                                '<span class="badge-tag">' + esc(pt.topic) + '</span></div>' +
+                                (pt.title ? '<div style="font-size: 14px; font-weight: 800; margin-bottom: 4px;">' + esc(pt.title) + '</div>' : '') +
+                                '<p style="font-size: 13px;">' + esc(pt.body) + '</p></div>';
+                        }
+                        resBox.innerHTML = pHtml;
+                    }
+                }
+            }
+
+            function syncFlashcardFace() {
+                var front = document.getElementById("fc-front-face");
+                var back = document.getElementById("fc-back-face");
+                if (front) front.classList.toggle("hidden", fcFlipped);
+                if (back) back.classList.toggle("hidden", !fcFlipped);
+            }
+
+            function renderLearn() {
+                refreshUserStatsUI();
+                var card = FLASHCARDS[fcIndex % FLASHCARDS.length];
+                var qEl = document.getElementById("fc-front-text");
+                var aEl = document.getElementById("fc-back-text");
+                var cEl = document.getElementById("fc-counter");
+                if (qEl) qEl.textContent = card.q;
+                if (aEl) aEl.textContent = card.a;
+                if (cEl) cEl.textContent = ((fcIndex % FLASHCARDS.length) + 1) + " / " + FLASHCARDS.length;
+                fcFlipped = false;
+                syncFlashcardFace();
+
+                renderQuiz();
+            }
+
+            function flipFlashcard() {
+                fcFlipped = !fcFlipped;
+                syncFlashcardFace();
+            }
+
+            function nextFlashcard() {
+                fcIndex = (fcIndex + 1) % FLASHCARDS.length;
+                renderLearn();
+            }
+
+            function prevFlashcard() {
+                fcIndex = (fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+                renderLearn();
+            }
+
+            function claimFlashcardXp() {
+                awardXp(15);
+                toast("+15 XP ditambahkan!");
+            }
+
+            function renderQuiz() {
+                var item = QUIZ_ITEMS[quizIndex % QUIZ_ITEMS.length];
+                var qText = document.getElementById("quiz-question");
+                var optBox = document.getElementById("quiz-options");
+                var fb = document.getElementById("quiz-feedback");
+                if (!qText || !optBox) return;
+
+                qText.textContent = item.q;
+                if (fb) fb.textContent = "";
+
+                var html = "";
+                for (var i = 0; i < item.options.length; i++) {
+                    html += '<button type="button" class="btn-pastel" style="justify-content: flex-start; text-align: left;" onclick="window.app.answerQuiz(' + i + ')">' +
+                        String.fromCharCode(65 + i) + ". " + esc(item.options[i]) + '</button>';
+                }
+                optBox.innerHTML = html;
+            }
+
+            function answerQuiz(chosenIdx) {
+                var item = QUIZ_ITEMS[quizIndex % QUIZ_ITEMS.length];
+                var fb = document.getElementById("quiz-feedback");
+                if (chosenIdx === item.answerIndex) {
+                    awardXp(25);
+                    if (fb) {
+                        fb.style.color = "var(--teal)";
+                        fb.textContent = item.explain + " (+25 XP)";
+                    }
+                    quizIndex = (quizIndex + 1) % QUIZ_ITEMS.length;
+                    setTimeout(renderQuiz, 1200);
+                } else if (fb) {
+                    fb.style.color = "#DC2626";
+                    fb.textContent = "Belum tepat, coba opsi lainnya.";
+                }
+            }
+
+            function selectChannel(chName) {
+                activeChannel = chName || "umum";
+                var btns = document.querySelectorAll("[data-channel]");
+                for (var i = 0; i < btns.length; i++) {
+                    btns[i].classList.toggle("active", btns[i].getAttribute("data-channel") === activeChannel);
+                }
+                renderChannel();
+            }
+
+            function renderChannel() {
+                var hdr = document.getElementById("channel-header");
+                var box = document.getElementById("channel-messages");
+                if (hdr) hdr.textContent = "Channel #" + activeChannel;
+                if (!box) return;
+
+                var list = Array.isArray(state.channels[activeChannel]) ? state.channels[activeChannel] : [];
+                if (!list.length) {
+                    box.innerHTML = '<div style="margin: auto; text-align: center; font-size: 12px; color: var(--text-sub);">Belum ada pesan di #' + esc(activeChannel) + '. Mulai diskusi pertamamu!</div>';
+                    return;
+                }
+
+                var html = "";
+                for (var i = 0; i < list.length; i++) {
+                    var m = list[i];
+                    var acc = findUser(m.handle) || (me && m.handle === me.handle ? me : null);
+                    var mine = me && m.handle === me.handle;
+                    html += '<div style="display: flex; align-items: flex-end; gap: 7px; justify-content: ' + (mine ? "flex-end" : "flex-start") + ';">' +
+                        (!mine ? buildAvatarHtml(acc, m.sender, 24, 10) : "") +
+                        '<div class="msg-bubble ' + (mine ? "out" : "in") + '">' +
+                        '<div style="font-size: 10px; font-weight: 800; opacity: 0.8;">' + esc(m.sender) + '</div>' +
+                        '<div>' + esc(m.text) + '</div></div>' +
+                        (mine ? buildAvatarHtml(acc, m.sender, 24, 10) : "") +
+                        '</div>';
+                }
+                box.innerHTML = html;
+                box.scrollTop = box.scrollHeight;
+            }
+
+            function sendChannelMessage(e) {
+                e.preventDefault();
+                if (!me) return;
+                var inp = document.getElementById("channel-input");
+                if (!inp) return;
+                var res = checkSafety(inp.value);
+                if (!res.ok || !res.text) {
+                    toast(res.reason || "Pesan tidak boleh kosong.", true);
+                    return;
+                }
+                if (!Array.isArray(state.channels[activeChannel])) state.channels[activeChannel] = [];
+                state.channels[activeChannel].push({
+                    handle: me.handle,
+                    sender: me.name,
+                    text: res.text,
+                    ts: Date.now()
+                });
+                inp.value = "";
+                saveStorage();
+                renderChannel();
+            }
+
+            function openDmWith(targetHandle) {
+                if (!me || targetHandle === me.handle) return;
+                activeDmHandle = targetHandle;
+                goToView("messages");
+                renderDmThread();
+            }
+
+            function renderDm() {
+                if (!me) return;
+                refreshUserStatsUI();
+                var contactsBox = document.getElementById("dm-contacts-pane");
+                var peers = otherUsers();
+
+                if (!contactsBox) return;
+                if (!peers.length) {
+                    contactsBox.innerHTML = '<div style="font-size: 12px; color: var(--text-sub); padding: 8px;">Belum ada kontak pengguna lain.</div>';
+                    var top = document.getElementById("dm-thread-top");
+                    var box = document.getElementById("dm-messages-box");
+                    var frm = document.getElementById("dm-send-form");
+                    if (top) top.innerHTML = "";
+                    if (box) box.innerHTML = '<div style="margin: auto; font-size: 12px; color: var(--text-sub);">Buat akun lain untuk mulai mengirim DM nyata.</div>';
+                    if (frm) frm.classList.add("hidden");
+                    return;
+                }
+
+                if (!activeDmHandle || !findUser(activeDmHandle) || activeDmHandle === me.handle) {
+                    activeDmHandle = peers[0].handle;
+                }
+
+                var html = "";
+                for (var i = 0; i < peers.length; i++) {
+                    var p = peers[i];
+                    var selected = p.handle === activeDmHandle;
+                    html += '<button type="button" onclick="window.app.selectDmPeer(\'' + esc(p.handle) + '\')" style="width: 100%; padding: 9px 11px; border-radius: 16px; display: flex; align-items: center; gap: 9px; text-align: left; background: ' + (selected ? "var(--input-bg)" : "transparent") + ';">' +
+                        buildAvatarHtml(p, p.name, 34, 13) +
+                        '<div style="min-width: 0;"><div style="font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">' + esc(p.name) + '</div>' +
+                        '<div style="font-size: 11px; color: var(--text-sub);">' + esc(p.handle) + '</div></div></button>';
+                }
+                contactsBox.innerHTML = html;
+                renderDmThread();
+            }
+
+            function selectDmPeer(handle) {
+                activeDmHandle = handle;
+                renderDm();
+            }
+
+            function renderDmThread() {
+                if (!me) return;
+                var peer = findUser(activeDmHandle);
+                var top = document.getElementById("dm-thread-top");
+                var box = document.getElementById("dm-messages-box");
+                var frm = document.getElementById("dm-send-form");
+                if (!peer || !top || !box || !frm) return;
+
+                frm.classList.remove("hidden");
+                top.innerHTML =
+                    buildAvatarHtml(peer, peer.name, 34, 13) +
+                    '<div><div style="font-size: 13.5px; font-weight: 800;">' + esc(peer.name) + '</div>' +
+                    '<div style="font-size: 11px; color: var(--teal); font-weight: 700;">' + esc(peer.handle) + '</div></div>';
+
+                var msgs = state.messages.filter(function (m) {
+                    return (m.from === me.handle && m.to === peer.handle) || (m.from === peer.handle && m.to === me.handle);
+                });
+
+                if (!msgs.length) {
+                    box.innerHTML = '<div style="margin: auto; text-align: center; font-size: 12px; color: var(--text-sub);">Belum ada percakapan dengan ' + esc(peer.name) + '.</div>';
+                    return;
+                }
+
+                var html = "";
+                for (var i = 0; i < msgs.length; i++) {
+                    var m = msgs[i];
+                    var mine = m.from === me.handle;
+                    var acc = mine ? me : peer;
+                    html += '<div style="display: flex; align-items: flex-end; gap: 7px; justify-content: ' + (mine ? "flex-end" : "flex-start") + ';">' +
+                        (!mine ? buildAvatarHtml(acc, acc.name, 24, 10) : "") +
+                        '<div class="msg-bubble ' + (mine ? "out" : "in") + '">' + esc(m.text) + '</div>' +
+                        (mine ? buildAvatarHtml(acc, acc.name, 24, 10) : "") +
+                        '</div>';
+                }
+                box.innerHTML = html;
+                box.scrollTop = box.scrollHeight;
+            }
+
+            function sendDirectMessage(e) {
+                e.preventDefault();
+                if (!me || !activeDmHandle) return;
+                var peer = findUser(activeDmHandle);
+                if (!peer) return;
+
+                if (peer.teenMode && Array.isArray(peer.following) && peer.following.indexOf(me.handle) === -1) {
+                    toast("Akun remaja membatasi DM dari kontak yang belum diikuti.", true);
+                    return;
+                }
+
+                var inp = document.getElementById("dm-input");
+                if (!inp) return;
+                var res = checkSafety(inp.value);
+                if (!res.ok || !res.text) {
+                    toast(res.reason || "Pesan tidak boleh kosong.", true);
+                    return;
+                }
+
+                state.messages.push({
+                    from: me.handle,
+                    to: peer.handle,
+                    text: res.text,
+                    ts: Date.now()
+                });
+                inp.value = "";
+                pushNotification(peer.handle, "Pesan baru dari " + me.name);
+                saveStorage();
+                refreshUserStatsUI();
+                renderDmThread();
+            }
+
+            function pushNotification(targetHandle, text) {
+                state.notifications.unshift({
+                    id: "notif_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                    to: targetHandle,
+                    text: text,
+                    ts: Date.now()
+                });
+            }
+
+            function renderNotifications() {
+                var box = document.getElementById("notifications-list");
+                if (!box || !me) return;
+                var list = state.notifications.filter(function (n) { return n.to === me.handle; });
+                if (!list.length) {
+                    box.innerHTML = '<div style="text-align: center; padding: 20px; font-size: 12.5px; color: var(--text-sub);">Belum ada notifikasi (0).</div>';
+                    return;
+                }
+                var html = "";
+                for (var i = 0; i < list.length; i++) {
+                    html += '<div class="solid-card" style="padding: 11px 14px; border-radius: 16px; font-size: 13px;">' + esc(list[i].text) + '</div>';
+                }
+                box.innerHTML = html;
+            }
+
+            function clearNotifications() {
+                if (!me) return;
+                state.notifications = state.notifications.filter(function (n) { return n.to !== me.handle; });
+                saveStorage();
+                renderNotifications();
+                toast("Notifikasi dibersihkan.");
+            }
+
+            function openCreateHub(path) {
+                syncAllAvatars();
+                hubPhotoData = "";
+                var fileInp = document.getElementById("hub-photo-file");
+                var prevImg = document.getElementById("hub-photo-preview");
+                var bodyInp = document.getElementById("hub-body");
+                if (fileInp) fileInp.value = "";
+                if (prevImg) {
+                    prevImg.src = "";
+                    prevImg.classList.add("hidden");
+                }
+                if (bodyInp) bodyInp.value = "";
+
+                var targetPath = path || "post";
+                var btns = document.querySelectorAll(".hub-path-btn");
+                var matchedBtn = null;
+                for (var i = 0; i < btns.length; i++) {
+                    if (btns[i].getAttribute("data-path") === targetPath) {
+                        matchedBtn = btns[i];
+                        break;
+                    }
+                }
+                selectHubPath(targetPath, matchedBtn);
+
+                var modal = document.getElementById("modal-create-hub");
+                if (modal) modal.classList.remove("hidden");
+            }
+
+            function closeCreateHub() {
+                var modal = document.getElementById("modal-create-hub");
+                if (modal) modal.classList.add("hidden");
+            }
+
+            function selectHubPath(path, btnEl) {
+                activeHubPath = path || "post";
+                var btns = document.querySelectorAll(".hub-path-btn");
+                for (var i = 0; i < btns.length; i++) {
+                    btns[i].classList.toggle("active", btns[i].getAttribute("data-path") === activeHubPath);
+                }
+                if (btnEl) btnEl.classList.add("active");
+
+                var extra = document.getElementById("hub-extra-fields");
+                if (!extra) return;
+
+                if (activeHubPath === "learning") {
+                    extra.innerHTML =
+                        '<div class="field-group"><label class="field-label" for="hub-title">Judul Materi Belajar</label>' +
+                        '<input id="hub-title" type="text" class="field-input" placeholder="Contoh: Dasar Struktur Data" required maxlength="100"></div>';
+                } else if (activeHubPath === "project") {
+                    extra.innerHTML =
+                        '<div class="field-group"><label class="field-label" for="hub-title">Nama Proyek / Hobi</label>' +
+                        '<input id="hub-title" type="text" class="field-input" placeholder="Contoh: Jurnal Sketsa Harian" required maxlength="100"></div>';
+                } else {
+                    extra.innerHTML = "";
+                }
+            }
+
+            function handleHubPhoto(e) {
+                var file = e && e.target && e.target.files ? e.target.files[0] : null;
+                if (!file) return;
+                var reader = new FileReader();
+                reader.onload = function (ev) {
+                    hubPhotoData = ev && ev.target ? ev.target.result : "";
+                    var prev = document.getElementById("hub-photo-preview");
+                    if (prev && hubPhotoData) {
+                        prev.src = hubPhotoData;
+                        prev.classList.remove("hidden");
+                    }
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function submitCreateHub(e) {
+                e.preventDefault();
+                if (!me) return;
+
+                var titleEl = document.getElementById("hub-title");
+                var topicEl = document.getElementById("hub-topic");
+                var bodyEl = document.getElementById("hub-body");
+
+                var titleVal = titleEl ? checkSafety(titleEl.value).text : "";
+                var topicVal = topicEl ? topicEl.value : "Web & Kode";
+                var bodyCheck = checkSafety(bodyEl ? bodyEl.value : "");
+
+                if (!bodyCheck.ok || !bodyCheck.text) {
+                    toast(bodyCheck.reason || "Konten tidak boleh kosong.", true);
+                    return;
+                }
+
+                var pathLabelMap = {
+                    post: "Create Post",
+                    learning: "Create Learning",
+                    project: "Create Project"
+                };
+
+                var newPost = {
+                    id: "post_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+                    handle: me.handle,
+                    author: me.name,
+                    path: activeHubPath,
+                    pathLabel: pathLabelMap[activeHubPath] || "Create Post",
+                    topic: topicVal,
+                    title: titleVal,
+                    body: bodyCheck.text,
+                    photoUrl: hubPhotoData || "",
+                    likes: [],
+                    comments: [],
+                    ts: Date.now()
+                };
+
+                state.posts.unshift(newPost);
+                awardXp(10);
+                saveStorage();
+                closeCreateHub();
+                refreshUserStatsUI();
+                goToView("home");
+                toast("Dipublikasikan! (+10 XP)");
+            }
+
+            function setProfileTab(tab) {
+                profileTab = tab || "posts";
+                var ids = ["pf-tab-posts", "pf-tab-saved", "pf-tab-blocked"];
+                var map = { posts: "pf-tab-posts", saved: "pf-tab-saved", blocked: "pf-tab-blocked" };
+                for (var i = 0; i < ids.length; i++) {
+                    var el = document.getElementById(ids[i]);
+                    if (el) el.classList.toggle("active", map[profileTab] === ids[i]);
+                }
+                renderProfileTab();
+            }
+
+            function renderProfileTab() {
+                var box = document.getElementById("pf-tab-content");
+                if (!box || !me) return;
+
+                if (profileTab === "blocked") {
+                    var bl = Array.isArray(me.blocked) ? me.blocked : [];
+                    if (!bl.length) {
+                        box.innerHTML = '<div class="solid-card" style="padding: 18px; text-align: center; font-size: 12.5px; color: var(--text-sub);">Tidak ada pengguna yang diblokir.</div>';
+                        return;
+                    }
+                    var bHtml = "";
+                    for (var i = 0; i < bl.length; i++) {
+                        bHtml += '<div class="solid-card" style="padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">' +
+                            '<span style="font-size: 13px; font-weight: 700;">' + esc(bl[i]) + '</span>' +
+                            '<button type="button" class="btn-pastel" onclick="window.app.unblockUser(\'' + esc(bl[i]) + '\')">Buka Blokir</button></div>';
+                    }
+                    box.innerHTML = bHtml;
+                    return;
+                }
+
+                var list = state.posts.filter(function (p) {
+                    if (profileTab === "saved") {
+                        return Array.isArray(me.savedPosts) && me.savedPosts.indexOf(p.id) !== -1;
+                    }
+                    return p.handle === me.handle;
+                });
+
+                if (!list.length) {
+                    box.innerHTML = '<div class="solid-card" style="padding: 18px; text-align: center; font-size: 12.5px; color: var(--text-sub);">' +
+                        (profileTab === "saved" ? "Belum ada postingan tersimpan." : "Belum ada postingan (0).") + '</div>';
+                    return;
+                }
+
+                var pHtml = "";
+                for (var k = 0; k < list.length; k++) {
+                    var item = list[k];
+                    var acc = findUser(item.handle) || (item.handle === me.handle ? me : null);
+                    pHtml += '<div class="solid-card" style="padding: 14px; margin-bottom: 10px;">' +
+                        '<div style="display: flex; align-items: center; gap: 9px; margin-bottom: 6px;">' +
+                        buildAvatarHtml(acc, item.author, 30, 11) +
+                        '<span style="font-size: 12.5px; font-weight: 800;">' + esc(item.author) + '</span>' +
+                        '<span class="badge-tag">' + esc(item.topic) + '</span></div>' +
+                        (item.title ? '<div style="font-size: 14px; font-weight: 800; margin-bottom: 4px;">' + esc(item.title) + '</div>' : '') +
+                        '<p style="font-size: 13px;">' + esc(item.body) + '</p></div>';
+                }
+                box.innerHTML = pHtml;
+            }
+
+            function openEditProfile() {
+                if (!me) return;
+                syncAllAvatars();
+                var nInp = document.getElementById("ep-name");
+                var bInp = document.getElementById("ep-bio");
+                if (nInp) nInp.value = me.name;
+                if (bInp) bInp.value = me.bio || "";
+                var modal = document.getElementById("modal-edit-pf");
+                if (modal) modal.classList.remove("hidden");
+            }
+
+            function closeEditProfile() {
+                var modal = document.getElementById("modal-edit-pf");
+                if (modal) modal.classList.add("hidden");
+            }
+
+            function uploadProfilePhoto(e) {
+                var file = e && e.target && e.target.files ? e.target.files[0] : null;
+                if (!file || !me) return;
+                var reader = new FileReader();
+                reader.onload = function (ev) {
+                    me.photoUrl = ev && ev.target ? ev.target.result : "";
+                    saveStorage();
+                    syncAllAvatars();
+                    goToView(currentView);
+                    toast("Foto profil disinkronkan ke seluruh tampilan.");
+                };
+                reader.readAsDataURL(file);
+            }
+
+            function clearProfilePhoto() {
+                if (!me) return;
+                me.photoUrl = "";
+                saveStorage();
+                syncAllAvatars();
+                goToView(currentView);
+                toast("Foto profil dikembalikan ke inisial.");
+            }
+
+            function saveProfileEdit(e) {
+                e.preventDefault();
+                if (!me) return;
+                var nInp = document.getElementById("ep-name");
+                var bInp = document.getElementById("ep-bio");
+                var safeName = stripTags(nInp ? nInp.value : "");
+                var bioCheck = checkSafety(bInp ? bInp.value : "");
+                if (!bioCheck.ok) {
+                    toast(bioCheck.reason, true);
+                    return;
+                }
+                if (safeName) me.name = safeName;
+                me.bio = bioCheck.text;
+                saveStorage();
+                refreshUserStatsUI();
+                goToView(currentView);
+                closeEditProfile();
+                toast("Profil disimpan.");
+            }
+
+            function init() {
+                try {
+                    loadStorage();
+                    applyTheme();
+                    updatePasswordMeter();
+                    selectHubPath("post", null);
+
+                    if (state.sessionHandle) {
+                        var found = findUser(state.sessionHandle);
+                        if (found) {
+                            me = found;
+                            enterApp();
+                            return;
+                        }
+                        state.sessionHandle = null;
+                        saveStorage();
+                    }
+                } catch (err) {}
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+
+            return {
+                toggleTheme: toggleTheme,
+                switchAuthTab: switchAuthTab,
+                togglePasswordVis: togglePasswordVis,
+                updatePasswordMeter: updatePasswordMeter,
+                handleLogin: handleLogin,
+                handleRegister: handleRegister,
+                logout: logout,
+                goToView: goToView,
+                setFeedTab: setFeedTab,
+                toggleLike: toggleLike,
+                focusComment: focusComment,
+                addComment: addComment,
+                toggleSave: toggleSave,
+                toggleFollow: toggleFollow,
+                blockUser: blockUser,
+                unblockUser: unblockUser,
+                filterExploreTopic: filterExploreTopic,
+                renderExplore: renderExplore,
+                flipFlashcard: flipFlashcard,
+                nextFlashcard: nextFlashcard,
+                prevFlashcard: prevFlashcard,
+                claimFlashcardXp: claimFlashcardXp,
+                answerQuiz: answerQuiz,
+                selectChannel: selectChannel,
+                sendChannelMessage: sendChannelMessage,
+                openDmWith: openDmWith,
+                selectDmPeer: selectDmPeer,
+                sendDirectMessage: sendDirectMessage,
+                clearNotifications: clearNotifications,
+                openCreateHub: openCreateHub,
+                closeCreateHub: closeCreateHub,
+                selectHubPath: selectHubPath,
+                handleHubPhoto: handleHubPhoto,
+                submitCreateHub: submitCreateHub,
+                setProfileTab: setProfileTab,
+                openEditProfile: openEditProfile,
+                closeEditProfile: closeEditProfile,
+                uploadProfilePhoto: uploadProfilePhoto,
+                clearProfilePhoto: clearProfilePhoto,
+                saveProfileEdit: saveProfileEdit
+            };
+        })();
+    </script>
+</body>
+</html>
