@@ -59,7 +59,7 @@
         var wsUrl =
             SUPABASE_URL.replace(/^http/, "ws") +
             "/realtime/v1/websocket?apikey=" +
-            encodeURIComponent(sb_publishable_QvXoQeKxT1SRtUWUiECg4Q_El8MIZV0) +
+            encodeURIComponent("sb_publishable_QvXoQeKxT1SRtUWUiECg4Q_El8MIZV0") +
             "&vsn=1.0.0";
         var socket = new WebSocket(wsUrl);
         var heartbeatTimer = null;
