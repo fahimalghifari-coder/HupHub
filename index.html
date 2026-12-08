@@ -1,0 +1,2113 @@
+```html
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HupHub — Connect. Learn. Explore.</title>
+    <style>
+        /* ==========================================================================
+           1. DESIGN TOKENS — HYBRID LIQUID GLASS + MINIMAL SOCIAL
+           Palet Utama: Violet (#7775F8), Blue (#5799F8), Teal (#45C6C0), Lavender (#A78BFA)
+           Light Mode: Bg #F6F7FB, Surface #FFFFFF
+           Dark Mode: Bg #10121B, Surface #191D2A, Border #292E40, Text #F1F2FA
+           ========================================================================== */
+        :root {
+            --violet: #7775F8;
+            --blue: #5799F8;
+            --teal: #45C6C0;
+            --lavender: #A78BFA;
+
+            --bg: #F6F7FB;
+            --bg-accent-1: rgba(119, 117, 248, 0.14);
+            --bg-accent-2: rgba(87, 153, 248, 0.13);
+            --bg-accent-3: rgba(69, 198, 192, 0.12);
+
+            --surface: #FFFFFF;
+            --surface-2: #F9FAFF;
+            --glass: rgba(255, 255, 255, 0.74);
+            --glass-strong: rgba(255, 255, 255, 0.86);
+            --glass-border: rgba(119, 117, 248, 0.22);
+
+            --text: #141726;
+            --text-sub: #5A6078;
+            --border: rgba(20, 23, 38, 0.09);
+
+            --input-bg: #EBF1FA;
+            --input-focus: #E2ECFA;
+            --input-border: rgba(87, 153, 248, 0.34);
+            --input-color: #162033;
+            --input-placeholder: #5C6B84;
+
+            --shadow-glass: 0 18px 46px rgba(24, 30, 62, 0.08);
+            --shadow-card: 0 6px 22px rgba(20, 23, 38, 0.05);
+            --shadow-cta: 0 10px 24px rgba(119, 117, 248, 0.28);
+
+            --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg: #10121B;
+            --bg-accent-1: rgba(119, 117, 248, 0.17);
+            --bg-accent-2: rgba(87, 153, 248, 0.13);
+            --bg-accent-3: rgba(69, 198, 192, 0.11);
+
+            --surface: #191D2A;
+            --surface-2: #1F2434;
+            --glass: rgba(25, 29, 42, 0.78);
+            --glass-strong: rgba(25, 29, 42, 0.90);
+            --glass-border: rgba(167, 139, 250, 0.24);
+
+            --text: #F1F2FA;
+            --text-sub: #9EA6C2;
+            --border: #292E40;
+
+            --input-bg: #20273B;
+            --input-focus: #26304A;
+            --input-border: rgba(119, 117, 248, 0.38);
+            --input-color: #F1F2FA;
+            --input-placeholder: #8F99B8;
+
+            --shadow-glass: 0 20px 52px rgba(0, 0, 0, 0.42);
+            --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.28);
+            --shadow-cta: 0 10px 26px rgba(119, 117, 248, 0.36);
+        }
+
+        /* ==========================================================================
+           2. RESET & BASE LAYOUT
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            min-height: 100%;
+            font-family: var(--font-body);
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        body {
+            background-image:
+                radial-gradient(circle at 12% 10%, var(--bg-accent-1), transparent 42%),
+                radial-gradient(circle at 88% 14%, var(--bg-accent-2), transparent 44%),
+                radial-gradient(circle at 52% 94%, var(--bg-accent-3), transparent 46%);
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3, h4, .brand-title {
+            font-family: var(--font-heading);
+            letter-spacing: -0.02em;
+        }
+
+        button, input, textarea, select {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit;
+        }
+
+        button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+            outline: 2px solid var(--violet);
+            outline-offset: 2px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* ==========================================================================
+           3. LIQUID GLASS & SOLID SURFACE COMPONENTS
+           ========================================================================== */
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: blur(22px) saturate(155%);
+            -webkit-backdrop-filter: blur(22px) saturate(155%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-glass);
+        }
+
+        .solid-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-card);
+            border-radius: 24px;
+        }
+
+        .hh-logo-svg {
+            display: block;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--violet) 0%, var(--blue) 100%);
+            color: #FFFFFF;
+            font-weight: 700;
+            border-radius: 999px;
+            padding: 12px 22px;
+            font-size: 14px;
+            box-shadow: var(--shadow-cta);
+            transition: transform 0.16s ease, filter 0.16s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.04);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-pastel {
+            background: var(--input-bg);
+            color: var(--input-color);
+            border: 1px solid var(--input-border);
+            font-weight: 600;
+            border-radius: 999px;
+            padding: 9px 15px;
+            font-size: 13px;
+            transition: background-color 0.16s ease, transform 0.14s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-pastel:hover {
+            background: var(--input-focus);
+        }
+
+        .btn-pastel.active {
+            background: linear-gradient(135deg, var(--violet), var(--blue));
+            color: #FFFFFF;
+            border-color: transparent;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .field-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-sub);
+            padding-left: 4px;
+        }
+
+        .field-input {
+            width: 100%;
+            min-width: 0;
+            background: var(--input-bg);
+            color: var(--input-color);
+            border: 1.5px solid var(--input-border);
+            border-radius: 18px;
+            padding: 12px 15px;
+            font-size: 14px;
+            transition: background-color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .field-input::placeholder {
+            color: var(--input-placeholder);
+        }
+
+        .field-input:focus {
+            outline: none;
+            background: var(--input-focus);
+            border-color: var(--violet);
+        }
+
+        .password-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .password-wrap .field-input {
+            padding-right: 68px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 8px;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--violet);
+            background: rgba(119, 117, 248, 0.12);
+        }
+
+        .badge-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(119, 117, 248, 0.14);
+            color: var(--violet);
+        }
+
+        .badge-tag.teal {
+            background: rgba(69, 198, 192, 0.16);
+            color: #1A8F8A;
+        }
+
+        [data-theme="dark"] .badge-tag.teal {
+            color: var(--teal);
+        }
+
+        /* ==========================================================================
+           4. AUTH SCREEN (CARD MELENGKUNG 38PX SEMI-TRANSPARAN)
+           ========================================================================== */
+        #auth-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 14px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 448px;
+            border-radius: 38px;
+            padding: 28px 24px;
+        }
+
+        @media (min-width: 480px) {
+            .auth-card {
+                padding: 34px 30px;
+            }
+        }
+
+        .auth-header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .auth-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            padding: 5px;
+            border-radius: 999px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            margin-bottom: 18px;
+        }
+
+        .auth-tab-btn {
+            padding: 9px 12px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-sub);
+            transition: all 0.18s ease;
+        }
+
+        .auth-tab-btn.active {
+            background: linear-gradient(135deg, var(--violet), var(--blue));
+            color: #FFFFFF;
+            box-shadow: 0 6px 16px rgba(119, 117, 248, 0.28);
+        }
+
+        .strength-bar {
+            height: 6px;
+            border-radius: 999px;
+            background: var(--border);
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            transition: width 0.25s ease, background-color 0.25s ease;
+        }
+
+        .teen-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 18px;
+            background: rgba(69, 198, 192, 0.12);
+            border: 1px solid rgba(69, 198, 192, 0.30);
+            margin-bottom: 16px;
+            font-size: 12px;
+            color: var(--text);
+        }
+
+        .teen-box input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            margin-top: 2px;
+            accent-color: var(--teal);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .auth-alert {
+            padding: 11px 14px;
+            border-radius: 16px;
+            font-size: 12.5px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            background: rgba(239, 68, 68, 0.12);
+            color: #DC2626;
+            border: 1px solid rgba(239, 68, 68, 0.28);
+        }
+
+        [data-theme="dark"] .auth-alert {
+            color: #FCA5A5;
+        }
+
+        /* ==========================================================================
+           5. APP SHELL — MOBILE FIRST, TABLET & DESKTOP
+           ========================================================================== */
+        #app-shell {
+            min-height: 100vh;
+            padding-bottom: 84px;
+        }
+
+        .mobile-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 14px;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+        }
+
+        .desktop-sidebar {
+            display: none;
+        }
+
+        .desktop-rightrail {
+            display: none;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 14px 14px 28px;
+        }
+
+        .view-slide {
+            animation: slideFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes slideFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (min-width: 768px) {
+            #app-shell {
+                display: grid;
+                grid-template-columns: 236px minmax(0, 1fr);
+                padding-bottom: 0;
+            }
+
+            .mobile-header, .mobile-bottom-nav {
+                display: none !important;
+            }
+
+            .desktop-sidebar {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                position: sticky;
+                top: 0;
+                height: 100vh;
+                padding: 20px 16px;
+                border-top-left-radius: 0;
+                border-bottom-left-radius: 0;
+                border-top-right-radius: 28px;
+                border-bottom-right-radius: 28px;
+            }
+
+            .main-container {
+                max-width: 740px;
+                padding: 22px 24px 40px;
+            }
+        }
+
+        @media (min-width: 1180px) {
+            #app-shell {
+                grid-template-columns: 244px minmax(0, 1fr) 300px;
+            }
+
+            .main-container {
+                max-width: 680px;
+            }
+
+            .desktop-rightrail {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                position: sticky;
+                top: 0;
+                height: 100vh;
+                overflow-y: auto;
+                padding: 20px 18px 28px 4px;
+            }
+        }
+
+        /* Sidebar Navigation */
+        .nav-item-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 18px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-sub);
+            transition: all 0.16s ease;
+            text-align: left;
+        }
+
+        .nav-item-btn:hover {
+            background: var(--input-bg);
+            color: var(--text);
+        }
+
+        .nav-item-btn.active {
+            background: linear-gradient(135deg, rgba(119, 117, 248, 0.16), rgba(87, 153, 248, 0.14));
+            color: var(--violet);
+            font-weight: 800;
+        }
+
+        /* Mobile Bottom Navigation */
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 10px;
+            left: 12px;
+            right: 12px;
+            z-index: 35;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            align-items: center;
+            padding: 6px 8px;
+            border-radius: 26px;
+        }
+
+        .m-nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: 6px 4px;
+            border-radius: 18px;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-sub);
+        }
+
+        .m-nav-btn.active {
+            color: var(--violet);
+            background: rgba(119, 117, 248, 0.12);
+        }
+
+        .m-create-fab {
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--violet), var(--blue));
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            box-shadow: var(--shadow-cta);
+            margin: 0 auto;
+        }
+
+        /* ==========================================================================
+           6. AVATAR, STORIES, FEED, FLASHCARDS, QUIZ, COMMUNITIES & DM
+           ========================================================================== */
+        .avatar-circle {
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #FFFFFF;
+            background: linear-gradient(135deg, var(--violet), var(--blue), var(--teal));
+            overflow: hidden;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .stories-strip {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 4px 2px 10px;
+            scrollbar-width: none;
+        }
+
+        .stories-strip::-webkit-scrollbar {
+            display: none;
+        }
+
+        .story-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            min-width: 64px;
+            max-width: 72px;
+        }
+
+        .story-ring {
+            width: 58px;
+            height: 58px;
+            border-radius: 999px;
+            padding: 2.5px;
+            background: linear-gradient(135deg, var(--lavender), var(--violet), var(--blue), var(--teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .story-ring .avatar-circle {
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--bg);
+        }
+
+        .story-name {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-sub);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 70px;
+        }
+
+        .post-box {
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .post-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .post-media-img {
+            width: 100%;
+            max-height: 380px;
+            object-fit: cover;
+            border-radius: 18px;
+            margin: 10px 0;
+            border: 1px solid var(--border);
+        }
+
+        .post-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding-top: 10px;
+            margin-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        .act-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 10px;
+            border-radius: 14px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-sub);
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .act-btn:hover {
+            background: var(--input-bg);
+            color: var(--text);
+        }
+
+        .act-btn.liked {
+            color: #EC4899;
+        }
+
+        .act-btn.saved {
+            color: var(--violet);
+        }
+
+        /* Flashcard 3D Flip */
+        .flashcard-scene {
+            perspective: 1000px;
+            min-height: 170px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            min-height: 170px;
+            transform-style: preserve-3d;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .flashcard-scene.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 22px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: var(--surface);
+            border: 1.5px solid var(--glass-border);
+        }
+
+        .flashcard-face.back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, rgba(119, 117, 248, 0.10), rgba(69, 198, 192, 0.12));
+        }
+
+        /* Integrated DM Layout */
+        .dm-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            min-height: 440px;
+        }
+
+        @media (min-width: 768px) {
+            .dm-grid {
+                grid-template-columns: 240px minmax(0, 1fr);
+            }
+        }
+
+        .dm-messages-scroll {
+            height: 290px;
+            overflow-y: auto;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: var(--bg);
+            border-radius: 18px;
+            border: 1px solid var(--border);
+        }
+
+        .msg-bubble {
+            max-width: 80%;
+            padding: 9px 13px;
+            border-radius: 18px;
+            font-size: 13px;
+            word-break: break-word;
+        }
+
+        .msg-bubble.out {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--violet), var(--blue));
+            color: #FFFFFF;
+            border-bottom-right-radius: 5px;
+        }
+
+        .msg-bubble.in {
+            align-self: flex-start;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 5px;
+        }
+
+        /* Modals & Toast */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            background: rgba(10, 12, 22, 0.56);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 520px;
+            max-height: 88vh;
+            overflow-y: auto;
+            border-radius: 30px;
+            padding: 22px;
+            animation: slideFadeIn 0.2s ease;
+        }
+
+        .hub-path-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .hub-path-btn {
+            padding: 11px 8px;
+            border-radius: 18px;
+            background: var(--input-bg);
+            border: 1.5px solid var(--input-border);
+            font-size: 12px;
+            font-weight: 700;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .hub-path-btn.active {
+            background: linear-gradient(135deg, var(--violet), var(--blue));
+            color: #FFFFFF;
+            border-color: transparent;
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 84px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 80;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #FFFFFF;
+            background: #191D2A;
+            border: 1px solid rgba(167, 139, 250, 0.45);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+            white-space: nowrap;
+            max-width: 92vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (min-width: 768px) {
+            .toast-banner {
+                bottom: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ======================================================================
+         AUTH SCREEN (LOGIN & REGISTER — ZERO-STATE ONBOARDING)
+         ====================================================================== -->
+    <section id="auth-screen">
+        <div class="auth-card glass-panel">
+            <div class="auth-header-top">
+                <div class="auth-brand">
+                    <svg class="hh-logo-svg" width="44" height="44" viewBox="0 0 100 100" aria-label="Logo HupHub">
+                        <defs>
+                            <linearGradient id="hhGrad_auth_main" x1="12%" y1="15%" x2="88%" y2="88%">
+                                <stop offset="0%" stop-color="#A78BFA"/>
+                                <stop offset="42%" stop-color="#7775F8"/>
+                                <stop offset="78%" stop-color="#5799F8"/>
+                                <stop offset="100%" stop-color="#45C6C0"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="22" cy="76" r="10.5" fill="url(#hhGrad_auth_main)"/>
+                        <path d="M42 20 C42 15.5, 53 15.5, 53 20 L53 45.5 C58.5 39.5, 66.5 36.5, 74 36.5 C85.5 36.5, 92 44.5, 92 57.5 L92 78 C92 82.8, 81 82.8, 81 78 L81 58.5 C81 51.2, 77.2 47, 70.5 47 C62.5 47, 55.5 53.5, 53 62 L53 78 C53 82.8, 42 82.8, 42 78 Z" fill="url(#hhGrad_auth_main)"/>
+                    </svg>
+                    <div>
+                        <div class="brand-title" style="font-size: 21px; font-weight: 800;">HupHub</div>
+                        <div style="font-size: 11.5px; color: var(--text-sub); font-weight: 600;">Connect. Learn. Explore.</div>
+                    </div>
+                </div>
+                <button type="button" class="btn-pastel" onclick="window.app.toggleTheme()" aria-label="Ganti Tema">
+                    <span id="auth-theme-icon">&#9790;</span>
+                    <span id="auth-theme-label">Dark</span>
+                </button>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;">
+                <span class="badge-tag teal">Server ID-1 &bull; Jakarta</span>
+                <span class="badge-tag">Mulai dari 0</span>
+            </div>
+
+            <div class="auth-tabs" role="tablist">
+                <button type="button" id="tab-login" class="auth-tab-btn active" onclick="window.app.switchAuthTab('login')">Masuk</button>
+                <button type="button" id="tab-register" class="auth-tab-btn" onclick="window.app.switchAuthTab('register')">Daftar Akun Baru</button>
+            </div>
+
+            <div id="auth-error-box" class="auth-alert hidden" role="alert"></div>
+
+            <!-- Form Login -->
+            <form id="login-form" onsubmit="window.app.handleLogin(event)">
+                <div class="field-group">
+                    <label class="field-label" for="login-identifier">Email atau @Username</label>
+                    <input id="login-identifier" type="text" class="field-input" placeholder="nama@email.com atau @username" required autocomplete="username">
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="login-password">Kata Sandi</label>
+                    <div class="password-wrap">
+                        <input id="login-password" type="password" class="field-input" placeholder="Masukkan kata sandi" required autocomplete="current-password">
+                        <button type="button" class="password-toggle" onclick="window.app.togglePasswordVis('login-password', this)">Lihat</button>
+                    </div>
+                </div>
+
+                <button type="submit" id="login-submit-btn" class="btn-primary" style="width: 100%; margin-top: 6px;">Masuk ke HupHub</button>
+            </form>
+
+            <!-- Form Register -->
+            <form id="register-form" class="hidden" onsubmit="window.app.handleRegister(event)">
+                <div class="field-group">
+                    <label class="field-label" for="reg-name">Nama Lengkap</label>
+                    <input id="reg-name" type="text" class="field-input" placeholder="Contoh: Raka Pratama" required maxlength="50">
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="reg-handle">Username (@handle)</label>
+                    <input id="reg-handle" type="text" class="field-input" placeholder="contoh: rakapratama" required maxlength="24">
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="reg-email">Email</label>
+                    <input id="reg-email" type="email" class="field-input" placeholder="raka@contoh.com" required>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="reg-password">Kata Sandi (Bebas Dibuat)</label>
+                    <div class="password-wrap">
+                        <input id="reg-password" type="password" class="field-input" placeholder="Buat kata sandi bebas sesuai keinginan" required oninput="window.app.updatePasswordMeter()">
+                        <button type="button" class="password-toggle" onclick="window.app.togglePasswordVis('reg-password', this)">Lihat</button>
+                    </div>
+                    <div class="strength-bar"><div id="reg-strength-fill" class="strength-fill"></div></div>
+                    <div id="reg-strength-text" style="font-size: 11px; color: var(--text-sub); margin-top: 3px;">Bebas tanpa syarat karakter khusus (info kekuatan: kosong)</div>
+                </div>
+
+                <label class="teen-box">
+                    <input id="reg-teen-mode" type="checkbox">
+                    <span><strong>Perlindungan Usia Remaja (&lt;18 Tahun):</strong> Aktifkan filter interaksi aman &amp; batasan pesan masuk dari kontak asing.</span>
+                </label>
+
+                <button type="submit" class="btn-primary" style="width: 100%;">Buat Akun (Mulai dari 0)</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         MAIN APPLICATION SHELL (AFTER LOGIN)
+         ====================================================================== -->
+    <div id="app-shell" class="hidden">
+        <!-- Mobile Top Header -->
+        <header class="mobile-header glass-panel">
+            <div style="display: flex; align-items: center; gap: 9px; min-width: 0;">
+                <svg class="hh-logo-svg" width="32" height="32" viewBox="0 0 100 100" aria-label="Logo HupHub">
+                    <defs>
+                        <linearGradient id="hhGrad_mob_top" x1="12%" y1="15%" x2="88%" y2="88%">
+                            <stop offset="0%" stop-color="#A78BFA"/>
+                            <stop offset="42%" stop-color="#7775F8"/>
+                            <stop offset="78%" stop-color="#5799F8"/>
+                            <stop offset="100%" stop-color="#45C6C0"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="22" cy="76" r="10.5" fill="url(#hhGrad_mob_top)"/>
+                    <path d="M42 20 C42 15.5, 53 15.5, 53 20 L53 45.5 C58.5 39.5, 66.5 36.5, 74 36.5 C85.5 36.5, 92 44.5, 92 57.5 L92 78 C92 82.8, 81 82.8, 81 78 L81 58.5 C81 51.2, 77.2 47, 70.5 47 C62.5 47, 55.5 53.5, 53 62 L53 78 C53 82.8, 42 82.8, 42 78 Z" fill="url(#hhGrad_mob_top)"/>
+                </svg>
+                <span class="brand-title" style="font-size: 17px; font-weight: 800;">HupHub</span>
+                <span class="badge-tag teal" style="padding: 2px 8px; font-size: 10px;">ID-1</span>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <button type="button" onclick="window.app.goToView('profile')" aria-label="Profil Saya" style="display: inline-flex; align-items: center;">
+                    <span id="mh-avatar" class="avatar-circle" style="width: 30px; height: 30px; font-size: 12px;">U</span>
+                </button>
+                <button type="button" class="btn-pastel" style="padding: 7px 10px; border-radius: 14px;" onclick="window.app.goToView('messages')" aria-label="Pesan">&#9993;</button>
+                <button type="button" class="btn-pastel" style="padding: 7px 10px; border-radius: 14px;" onclick="window.app.goToView('notifications')" aria-label="Notifikasi">&#128276;</button>
+                <button type="button" class="btn-pastel" style="padding: 7px 10px; border-radius: 14px;" onclick="window.app.toggleTheme()" aria-label="Ganti Tema">&#9790;</button>
+            </div>
+        </header>
+
+        <!-- Desktop Left Sidebar -->
+        <aside class="desktop-sidebar glass-panel">
+            <div>
+                <div style="display: flex; align-items: center; gap: 11px; padding: 4px 6px 18px;">
+                    <svg class="hh-logo-svg" width="38" height="38" viewBox="0 0 100 100" aria-label="Logo HupHub">
+                        <defs>
+                            <linearGradient id="hhGrad_sb_main" x1="12%" y1="15%" x2="88%" y2="88%">
+                                <stop offset="0%" stop-color="#A78BFA"/>
+                                <stop offset="42%" stop-color="#7775F8"/>
+                                <stop offset="78%" stop-color="#5799F8"/>
+                                <stop offset="100%" stop-color="#45C6C0"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="22" cy="76" r="10.5" fill="url(#hhGrad_sb_main)"/>
+                        <path d="M42 20 C42 15.5, 53 15.5, 53 20 L53 45.5 C58.5 39.5, 66.5 36.5, 74 36.5 C85.5 36.5, 92 44.5, 92 57.5 L92 78 C92 82.8, 81 82.8, 81 78 L81 58.5 C81 51.2, 77.2 47, 70.5 47 C62.5 47, 55.5 53.5, 53 62 L53 78 C53 82.8, 42 82.8, 42 78 Z" fill="url(#hhGrad_sb_main)"/>
+                    </svg>
+                    <div>
+                        <div class="brand-title" style="font-size: 18px; font-weight: 800;">HupHub</div>
+                        <div style="font-size: 10.5px; color: var(--text-sub); font-weight: 600;">Server ID-1 &bull; Jakarta</div>
+                    </div>
+                </div>
+
+                <nav style="display: flex; flex-direction: column; gap: 4px;" aria-label="Navigasi Utama">
+                    <button type="button" class="nav-item-btn active" data-nav="home" onclick="window.app.goToView('home')">
+                        <span>&#127968;</span><span>Home</span>
+                    </button>
+                    <button type="button" class="nav-item-btn" data-nav="explore" onclick="window.app.goToView('explore')">
+                        <span>&#129517;</span><span>Explore</span>
+                    </button>
+                    <button type="button" class="nav-item-btn" data-nav="learn" onclick="window.app.goToView('learn')">
+                        <span>&#127891;</span><span>Learn</span>
+                    </button>
+                    <button type="button" class="nav-item-btn" data-nav="communities" onclick="window.app.goToView('communities')">
+                        <span>&#128101;</span><span>Communities</span>
+                    </button>
+                    <button type="button" class="nav-item-btn" data-nav="messages" onclick="window.app.goToView('messages')">
+                        <span>&#9993;</span><span>Messages</span>
+                    </button>
+                    <button type="button" class="nav-item-btn" data-nav="notifications" onclick="window.app.goToView('notifications')">
+                        <span>&#128276;</span><span>Notifications</span>
+                    </button>
+                    <button type="button" class="nav-item-btn" data-nav="profile" onclick="window.app.goToView('profile')">
+                        <span>&#128100;</span><span>Profile</span>
+                    </button>
+                </nav>
+
+                <button type="button" class="btn-primary" style="width: 100%; margin-top: 16px;" onclick="window.app.openCreateHub('post')">
+                    <span>+</span><span>Create Hub</span>
+                </button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border);">
+                <button type="button" class="btn-pastel" style="width: 100%; justify-content: flex-start;" onclick="window.app.toggleTheme()">
+                    <span id="sb-theme-icon">&#9790;</span>
+                    <span id="sb-theme-label">Dark Mode</span>
+                </button>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 4px;">
+                    <div style="display: flex; align-items: center; gap: 9px; min-width: 0; cursor: pointer;" onclick="window.app.goToView('profile')">
+                        <div id="sb-avatar" class="avatar-circle" style="width: 36px; height: 36px; font-size: 14px;">U</div>
+                        <div style="min-width: 0;">
+                            <div id="sb-user-name" style="font-size: 13px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Pengguna</div>
+                            <div id="sb-user-handle" style="font-size: 11px; color: var(--text-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">@user</div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-pastel" style="padding: 6px 10px; font-size: 11.5px;" onclick="window.app.logout()">Keluar</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Content Area -->
+        <main class="main-container">
+            <!-- VIEW 1: HOME -->
+            <section id="view-home" class="view-slide">
+                <div class="solid-card" style="padding: 14px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <svg class="hh-logo-svg" width="28" height="28" viewBox="0 0 100 100" aria-label="Logo HupHub Home">
+                            <defs>
+                                <linearGradient id="hhGrad_home_hdr" x1="12%" y1="15%" x2="88%" y2="88%">
+                                    <stop offset="0%" stop-color="#A78BFA"/>
+                                    <stop offset="42%" stop-color="#7775F8"/>
+                                    <stop offset="78%" stop-color="#5799F8"/>
+                                    <stop offset="100%" stop-color="#45C6C0"/>
+                                </linearGradient>
+                            </defs>
+                            <circle cx="22" cy="76" r="10.5" fill="url(#hhGrad_home_hdr)"/>
+                            <path d="M42 20 C42 15.5, 53 15.5, 53 20 L53 45.5 C58.5 39.5, 66.5 36.5, 74 36.5 C85.5 36.5, 92 44.5, 92 57.5 L92 78 C92 82.8, 81 82.8, 81 78 L81 58.5 C81 51.2, 77.2 47, 70.5 47 C62.5 47, 55.5 53.5, 53 62 L53 78 C53 82.8, 42 82.8, 42 78 Z" fill="url(#hhGrad_home_hdr)"/>
+                        </svg>
+                        <div>
+                            <h1 style="font-size: 18px; font-weight: 800;">Home Feed</h1>
+                            <p style="font-size: 11.5px; color: var(--text-sub);">Connect. Learn. Explore. &bull; Server ID-1 Jakarta</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 6px;">
+                        <button type="button" id="feed-tab-for-you" class="btn-pastel active" onclick="window.app.setFeedTab('for-you')">Untuk Kamu</button>
+                        <button type="button" id="feed-tab-following" class="btn-pastel" onclick="window.app.setFeedTab('following')">Mengikuti</button>
+                    </div>
+                </div>
+
+                <!-- Stories Bar -->
+                <div id="stories-bar" class="stories-strip"></div>
+
+                <!-- Feed Container -->
+                <div id="feed-list"></div>
+            </section>
+
+            <!-- VIEW 2: EXPLORE -->
+            <section id="view-explore" class="view-slide hidden">
+                <div class="solid-card" style="padding: 16px; margin-bottom: 14px;">
+                    <h1 style="font-size: 18px; font-weight: 800; margin-bottom: 10px;">Explore</h1>
+                    <input id="explore-search" type="text" class="field-input" placeholder="Cari topik, kreator, proyek, atau materi belajar..." oninput="window.app.renderExplore()">
+                    <div style="display: flex; gap: 7px; flex-wrap: wrap; margin-top: 12px;">
+                        <button type="button" class="badge-tag" onclick="window.app.filterExploreTopic('Web & Kode')">#Web &amp; Kode</button>
+                        <button type="button" class="badge-tag teal" onclick="window.app.filterExploreTopic('Desain & Hobi')">#Desain &amp; Hobi</button>
+                        <button type="button" class="badge-tag" onclick="window.app.filterExploreTopic('Sains & Bahasa')">#Sains &amp; Bahasa</button>
+                        <button type="button" class="badge-tag teal" onclick="window.app.filterExploreTopic('Proyek Kreatif')">#Proyek Kreatif</button>
+                    </div>
+                </div>
+
+                <div class="solid-card" style="padding: 16px; margin-bottom: 14px;">
+                    <h2 style="font-size: 15px; font-weight: 800; margin-bottom: 10px;">Kreator di Server ID-1</h2>
+                    <div id="explore-users-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+                </div>
+
+                <div id="explore-results-list"></div>
+            </section>
+
+            <!-- VIEW 3: LEARN (FLASHCARDS & INTERACTIVE QUIZ) -->
+            <section id="view-learn" class="view-slide hidden">
+                <div class="solid-card" style="padding: 16px; margin-bottom: 14px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                        <div>
+                            <h1 style="font-size: 18px; font-weight: 800;">Learn Hub</h1>
+                            <p style="font-size: 12px; color: var(--text-sub);">Flashcards, Kuis Interaktif, dan Progress XP</p>
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <span class="badge-tag">Level <span id="learn-level">1</span></span>
+                            <span class="badge-tag teal"><span id="learn-xp">0</span> XP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcards -->
+                <div class="solid-card" style="padding: 16px; margin-bottom: 14px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+                        <h2 style="font-size: 15px; font-weight: 800;">Flashcards (Klik kartu untuk membalik)</h2>
+                        <span id="fc-counter" style="font-size: 12px; color: var(--text-sub); font-weight: 700;">1 / 3</span>
+                    </div>
+
+                    <div id="flashcard-box" class="flashcard-scene" onclick="window.app.flipFlashcard()">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-face">
+                                <span class="badge-tag" style="margin-bottom: 8px;">Pertanyaan</span>
+                                <div id="fc-front-text" style="font-size: 16px; font-weight: 800;"></div>
+                            </div>
+                            <div class="flashcard-face back">
+                                <span class="badge-tag teal" style="margin-bottom: 8px;">Jawaban</span>
+                                <div id="fc-back-text" style="font-size: 14.5px; font-weight: 700;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; gap: 8px; margin-top: 12px;">
+                        <button type="button" class="btn-pastel" onclick="window.app.prevFlashcard()">&larr; Sebelumnya</button>
+                        <button type="button" class="btn-pastel" onclick="window.app.claimFlashcardXp()">+15 XP Hafal</button>
+                        <button type="button" class="btn-pastel" onclick="window.app.nextFlashcard()">Berikutnya &rarr;</button>
+                    </div>
+                </div>
+
+                <!-- Interactive Quiz -->
+                <div class="solid-card" style="padding: 16px;">
+                    <h2 style="font-size: 15px; font-weight: 800; margin-bottom: 8px;">Kuis Interaktif (+25 XP)</h2>
+                    <p id="quiz-question" style="font-size: 14px; font-weight: 700; margin-bottom: 12px;"></p>
+                    <div id="quiz-options" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                    <div id="quiz-feedback" style="margin-top: 10px; font-size: 12.5px; font-weight: 700;"></div>
+                </div>
+            </section>
+
+            <!-- VIEW 4: COMMUNITIES & CHANNELS -->
+            <section id="view-communities" class="view-slide hidden">
+                <div class="solid-card" style="padding: 16px; margin-bottom: 14px;">
+                    <h1 style="font-size: 18px; font-weight: 800; margin-bottom: 4px;">Communities</h1>
+                    <p style="font-size: 12px; color: var(--text-sub); margin-bottom: 12px;">Diskusi channel komunitas nyata antar anggota</p>
+                    <div style="display: flex; gap: 7px; flex-wrap: wrap;">
+                        <button type="button" class="btn-pastel active" data-channel="umum" onclick="window.app.selectChannel('umum', this)">#umum</button>
+                        <button type="button" class="btn-pastel" data-channel="belajar" onclick="window.app.selectChannel('belajar', this)">#belajar</button>
+                        <button type="button" class="btn-pastel" data-channel="proyek-hobi" onclick="window.app.selectChannel('proyek-hobi', this)">#proyek-hobi</button>
+                    </div>
+                </div>
+
+                <div class="solid-card" style="padding: 16px;">
+                    <div id="channel-header" style="font-size: 14px; font-weight: 800; margin-bottom: 10px;">Channel #umum</div>
+                    <div id="channel-messages" class="dm-messages-scroll" style="height: 250px; margin-bottom: 12px;"></div>
+                    <form onsubmit="window.app.sendChannelMessage(event)" style="display: flex; gap: 8px;">
+                        <input id="channel-input" type="text" class="field-input" placeholder="Tulis pesan ke channel..." required>
+                        <button type="submit" class="btn-primary" style="padding: 10px 18px;">Kirim</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- VIEW 5: MESSAGES (DIRECT MESSAGES) -->
+            <section id="view-messages" class="view-slide hidden">
+                <div class="solid-card" style="padding: 16px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;">
+                        <div style="display: flex; align-items: center; gap: 9px;">
+                            <svg class="hh-logo-svg" width="26" height="26" viewBox="0 0 100 100" aria-label="Logo HupHub DM">
+                                <defs>
+                                    <linearGradient id="hhGrad_dm_hdr" x1="12%" y1="15%" x2="88%" y2="88%">
+                                        <stop offset="0%" stop-color="#A78BFA"/>
+                                        <stop offset="42%" stop-color="#7775F8"/>
+                                        <stop offset="78%" stop-color="#5799F8"/>
+                                        <stop offset="100%" stop-color="#45C6C0"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="22" cy="76" r="10.5" fill="url(#hhGrad_dm_hdr)"/>
+                                <path d="M42 20 C42 15.5, 53 15.5, 53 20 L53 45.5 C58.5 39.5, 66.5 36.5, 74 36.5 C85.5 36.5, 92 44.5, 92 57.5 L92 78 C92 82.8, 81 82.8, 81 78 L81 58.5 C81 51.2, 77.2 47, 70.5 47 C62.5 47, 55.5 53.5, 53 62 L53 78 C53 82.8, 42 82.8, 42 78 Z" fill="url(#hhGrad_dm_hdr)"/>
+                            </svg>
+                            <h1 style="font-size: 18px; font-weight: 800;">Direct Messages</h1>
+                        </div>
+                        <span class="badge-tag">DM: <span id="dm-count-badge">0</span></span>
+                    </div>
+
+                    <div class="dm-grid">
+                        <div id="dm-contacts-pane" style="display: flex; flex-direction: column; gap: 6px; max-height: 360px; overflow-y: auto;"></div>
+
+                        <div id="dm-thread-pane" style="display: flex; flex-direction: column; gap: 10px;">
+                            <div id="dm-thread-top" style="display: flex; align-items: center; gap: 9px; min-height: 36px;"></div>
+                            <div id="dm-messages-box" class="dm-messages-scroll"></div>
+                            <form id="dm-send-form" class="hidden" onsubmit="window.app.sendDirectMessage(event)" style="display: flex; gap: 8px;">
+                                <input id="dm-input" type="text" class="field-input" placeholder="Ketik pesan langsung..." required>
+                                <button type="submit" class="btn-primary" style="padding: 10px 18px;">Kirim</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 6: NOTIFICATIONS -->
+            <section id="view-notifications" class="view-slide hidden">
+                <div class="solid-card" style="padding: 16px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+                        <h1 style="font-size: 18px; font-weight: 800;">Notifications</h1>
+                        <button type="button" class="btn-pastel" onclick="window.app.clearNotifications()">Bersihkan</button>
+                    </div>
+                    <div id="notifications-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+                </div>
+            </section>
+
+            <!-- VIEW 7: PROFILE -->
+            <section id="view-profile" class="view-slide hidden">
+                <div class="solid-card" style="padding: 18px; margin-bottom: 14px;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <svg class="hh-logo-svg" width="26" height="26" viewBox="0 0 100 100" aria-label="Logo HupHub Profil">
+                                <defs>
+                                    <linearGradient id="hhGrad_pf_badge" x1="12%" y1="15%" x2="88%" y2="88%">
+                                        <stop offset="0%" stop-color="#A78BFA"/>
+                                        <stop offset="42%" stop-color="#7775F8"/>
+                                        <stop offset="78%" stop-color="#5799F8"/>
+                                        <stop offset="100%" stop-color="#45C6C0"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="22" cy="76" r="10.5" fill="url(#hhGrad_pf_badge)"/>
+                                <path d="M42 20 C42 15.5, 53 15.5, 53 20 L53 45.5 C58.5 39.5, 66.5 36.5, 74 36.5 C85.5 36.5, 92 44.5, 92 57.5 L92 78 C92 82.8, 81 82.8, 81 78 L81 58.5 C81 51.2, 77.2 47, 70.5 47 C62.5 47, 55.5 53.5, 53 62 L53 78 C53 82.8, 42 82.8, 42 78 Z" fill="url(#hhGrad_pf_badge)"/>
+                            </svg>
+                            <span style="font-size: 13px; font-weight: 800;">HupHub Member &bull; Server ID-1</span>
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" class="btn-pastel" onclick="window.app.openEditProfile()">Edit Profil</button>
+                            <button type="button" class="btn-pastel" onclick="window.app.logout()">Keluar</button>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 12px;">
+                        <div id="pf-avatar" class="avatar-circle" style="width: 68px; height: 68px; font-size: 24px;">U</div>
+                        <div style="min-width: 0;">
+                            <h1 id="pf-name" style="font-size: 19px; font-weight: 800;">Pengguna</h1>
+                            <div id="pf-handle" style="font-size: 13px; color: var(--text-sub);">@user</div>
+                            <div style="display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap;">
+                                <span id="pf-teen-badge" class="badge-tag teal hidden">Mode Remaja (&lt;18)</span>
+                                <span class="badge-tag">Level <span id="pf-level">1</span> &bull; <span id="pf-xp">0</span> XP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="pf-bio" style="font-size: 13.5px; color: var(--text); margin-bottom: 14px;">Belum ada bio.</p>
+
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center;">
+                        <div class="solid-card" style="padding: 10px 6px; border-radius: 16px;">
+                            <div id="stat-posts" style="font-size: 16px; font-weight: 800;">0</div>
+                            <div style="font-size: 11px; color: var(--text-sub);">Postingan</div>
+                        </div>
+                        <div class="solid-card" style="padding: 10px 6px; border-radius: 16px;">
+                            <div id="stat-followers" style="font-size: 16px; font-weight: 800;">0</div>
+                            <div style="font-size: 11px; color: var(--text-sub);">Pengikut</div>
+                        </div>
+                        <div class="solid-card" style="padding: 10px 6px; border-radius: 16px;">
+                            <div id="stat-following" style="font-size: 16px; font-weight: 800;">0</div>
+                            <div style="font-size: 11px; color: var(--text-sub);">Mengikuti</div>
+                        </div>
+                        <div class="solid-card" style="padding: 10px 6px; border-radius: 16px;">
+                            <div id="stat-dms" style="font-size: 16px; font-weight: 800;">0</div>
+                            <div style="font-size: 11px; color: var(--text-sub);">DM</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;">
+                    <button type="button" id="pf-tab-posts" class="btn-pastel active" onclick="window.app.setProfileTab('posts')">Postingan Saya</button>
+                    <button type="button" id="pf-tab-saved" class="btn-pastel" onclick="window.app.setProfileTab('saved')">Tersimpan</button>
+                    <button type="button" id="pf-tab-blocked" class="btn-pastel" onclick="window.app.setProfileTab('blocked')">Diblokir</button>
+                </div>
+
+                <div id="pf-tab-content"></div>
+            </section>
+        </main>
+
+        <!-- Desktop Right Rail -->
+        <aside class="desktop-rightrail">
+            <div class="solid-card" style="padding: 16px;">
+                <div style="font-size: 13px; font-weight: 800; margin-bottom: 8px;">Status Akun &amp; Server</div>
+                <div style="font-size: 12px; color: var(--text-sub); margin-bottom: 10px;">
+                    Region: <strong style="color: var(--text);">Server ID-1 (Jakarta)</strong><br>
+                    Mode: <strong style="color: var(--teal);">Zero-State (Mulai dari 0)</strong>
+                </div>
+                <button type="button" class="btn-pastel" style="width: 100%;" onclick="window.app.openCreateHub('project')">+ Buat Proyek / Hobi</button>
+            </div>
+
+            <div class="solid-card" style="padding: 16px;">
+                <div style="font-size: 13px; font-weight: 800; margin-bottom: 8px;">Jalur Kreasi HupHub</div>
+                <div style="display: flex; flex-direction: column; gap: 7px;">
+                    <button type="button" class="btn-pastel" style="justify-content: flex-start;" onclick="window.app.openCreateHub('post')">Create Post — Foto &amp; Teks</button>
+                    <button type="button" class="btn-pastel" style="justify-content: flex-start;" onclick="window.app.openCreateHub('learning')">Create Learning — Materi &amp; Kuis</button>
+                    <button type="button" class="btn-pastel" style="justify-content: flex-start;" onclick="window.app.openCreateHub('project')">Create Project — Hobi &amp; Karya</button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav glass-panel hidden" aria-label="Navigasi Mobile">
+        <button type="button" class="m-nav-btn active" data-nav="home" onclick="window.app.goToView('home')">
+            <span>&#127968;</span><span>Home</span>
+        </button>
+        <button type="button" class="m-nav-btn" data-nav="explore" onclick="window.app.goToView('explore')">
+            <span>&#129517;</span><span>Explore</span>
+        </button>
+        <button type="button" class="m-create-fab" onclick="window.app.openCreateHub('post')" aria-label="Buat Konten">+</button>
+        <button type="button" class="m-nav-btn" data-nav="learn" onclick="window.app.goToView('learn')">
+            <span>&#127891;</span><span>Learn</span>
+        </button>
+        <button type="button" class="m-nav-btn" data-nav="profile" onclick="window.app.goToView('profile')">
+            <span>&#128100;</span><span>Profile</span>
+        </button>
+    </nav>
+
+    <!-- ======================================================================
+         MODAL 1: CREATE HUB (3 PATHS: POST, LEARNING, PROJECT)
+         ====================================================================== -->
+    <div id="modal-create-hub" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="hub-modal-title">
+        <div class="modal-card glass-panel">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;">
+                <div style="display: flex; align-items: center; gap: 9px;">
+                    <svg class="hh-logo-svg" width="28" height="28" viewBox="0 0 100 100" aria-label="Logo HupHub Create Hub">
+                        <defs>
+                            <linearGradient id="hhGrad_hub_mdl" x1="12%" y1="15%" x2="88%" y2="88%">
+                                <stop offset="0%" stop-color="#A78BFA"/>
+                                <stop offset="42%" stop-color="#7775F8"/>
+                                <stop offset="78%" stop-color="#5799F8"/>
+                                <stop offset="100%" stop-color="#45C6C0"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="22" cy="76" r="10.5" fill="url(#hhGrad_hub_mdl)"/>
+                        <path d="M42 20 C42 15.5, 53 15.5, 53 20 L53 45.5 C58.5 39.5, 66.5 36.5, 74 36.5 C85.5 36.5, 92 44.5, 92 57.5 L92 78 C92 82.8, 81 82.8, 81 78 L81 58.5 C81 51.2, 77.2 47, 70.5 47 C62.5 47, 55.5 53.5, 53 62 L53 78 C53 82.8, 42 82.8, 42 78 Z" fill="url(#hhGrad_hub_mdl)"/>
+                    </svg>
+                    <h2 id="hub-modal-title" style="font-size: 17px; font-weight: 800;">Create Hub</h2>
+                </div>
+                <button type="button" class="btn-pastel" onclick="window.app.closeCreateHub()">Tutup</button>
+            </div>
+
+            <div class="hub-path-grid">
+                <button type="button" class="hub-path-btn active" data-path="post" onclick="window.app.selectHubPath('post', this)">
+                    <span>Create Post</span>
+                    <small style="font-size: 10px; opacity: 0.8;">Foto &amp; Teks</small>
+                </button>
+                <button type="button" class="hub-path-btn" data-path="learning" onclick="window.app.selectHubPath('learning', this)">
+                    <span>Create Learning</span>
+                    <small style="font-size: 10px; opacity: 0.8;">Materi &amp; Kuis</small>
+                </button>
+                <button type="button" class="hub-path-btn" data-path="project" onclick="window.app.selectHubPath('project', this)">
+                    <span>Create Project</span>
+                    <small style="font-size: 10px; opacity: 0.8;">Hobi &amp; Karya</small>
+                </button>
+            </div>
+
+            <!-- Synchronized Author Preview Bar -->
+            <div class="solid-card" style="padding: 10px 12px; border-radius: 18px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                <div style="display: flex; align-items: center; gap: 9px; min-width: 0;">
+                    <div id="hub-author-avatar" class="avatar-circle" style="width: 34px; height: 34px; font-size: 13px;">U</div>
+                    <div style="min-width: 0;">
+                        <div id="hub-author-name" style="font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Pengguna</div>
+                        <div id="hub-author-handle" style="font-size: 11px; color: var(--text-sub);">@user</div>
+                    </div>
+                </div>
+                <span class="badge-tag teal">Publikasi Aktif</span>
+            </div>
+
+            <form id="hub-create-form" onsubmit="window.app.submitCreateHub(event)">
+                <div id="hub-extra-fields"></div>
+
+                <div class="field-group">
+                    <label class="field-label" for="hub-topic">Topik / Kategori</label>
+                    <select id="hub-topic" class="field-input">
+                        <option value="Web & Kode">Web &amp; Kode</option>
+                        <option value="Desain & Hobi">Desain &amp; Hobi</option>
+                        <option value="Sains & Bahasa">Sains &amp; Bahasa</option>
+                        <option value="Proyek Kreatif">Proyek Kreatif</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="hub-body">Konten / Deskripsi</label>
+                    <textarea id="hub-body" rows="4" class="field-input" placeholder="Bagikan pemikiran, catatan belajar, atau progres proyekmu..." required maxlength="800"></textarea>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="hub-photo-file">Lampiran Gambar (Opsional)</label>
+                    <input id="hub-photo-file" type="file" accept="image/*" class="field-input" onchange="window.app.handleHubPhoto(event)">
+                    <img id="hub-photo-preview" class="post-media-img hidden" alt="Pratinjau lampiran">
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%;">Publikasikan (+10 XP)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         MODAL 2: EDIT PROFILE & PHOTO SYNC
+         ====================================================================== -->
+    <div id="modal-edit-pf" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-pf-title">
+        <div class="modal-card glass-panel">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+                <h2 id="edit-pf-title" style="font-size: 17px; font-weight: 800;">Edit Profil</h2>
+                <button type="button" class="btn-pastel" onclick="window.app.closeEditProfile()">Tutup</button>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 14px;">
+                <div id="ep-avatar" class="avatar-circle" style="width: 64px; height: 64px; font-size: 22px;">U</div>
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label class="btn-pastel" style="cursor: pointer;">
+                        <span>Unggah Foto Profil</span>
+                        <input type="file" accept="image/*" style="display: none;" onchange="window.app.uploadProfilePhoto(event)">
+                    </label>
+                    <button type="button" class="btn-pastel" style="font-size: 11.5px;" onclick="window.app.clearProfilePhoto()">Hapus Foto (Pakai Inisial)</button>
+                </div>
+            </div>
+
+            <form onsubmit="window.app.saveProfileEdit(event)">
+                <div class="field-group">
+                    <label class="field-label" for="ep-name">Nama Lengkap</label>
+                    <input id="ep-name" type="text" class="field-input" required maxlength="50">
+                </div>
+                <div class="field-group">
+                    <label class="field-label" for="ep-bio">Bio Singkat</label>
+                    <textarea id="ep-bio" rows="3" class="field-input" maxlength="220" placeholder="Ceritakan minat belajar atau hobimu..."></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Simpan Perubahan</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+    <script>
+        /* ==========================================================================
+           AUTO SVG FAVICON INJECTION
+           ========================================================================== */
+        (function injectSvgFavicon() {
+            try {
+                var svgMarkup =
+                    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+                    '<defs><linearGradient id="g" x1="12%" y1="15%" x2="88%" y2="88%">' +
+                    '<stop offset="0%" stop-color="#A78BFA"/><stop offset="45%" stop-color="#7775F8"/>' +
+                    '<stop offset="80%" stop-color="#5799F8"/><stop offset="100%" stop-color="#45C6C0"/>' +
+                    '</linearGradient></defs>' +
+                    '<circle cx="22" cy="76" r="10.5" fill="url(#g)"/>' +
+                    '<path d="M42 20 C42 15.5, 53 15.5, 53 20 L53 45.5 C58.5 39.5, 66.5 36.5, 74 36.5 C85.5 36.5, 92 44.5, 92 57.5 L92 78 C92 82.8, 81 82.8, 81 78 L81 58.5 C81 51.2, 77.2 47, 70.5 47 C62.5 47, 55.5 53.5, 53 62 L53 78 C53 82.8, 42 82.8, 42 78 Z" fill="url(#g)"/>' +
+                    '</svg>';
+                var link = document.querySelector('link[rel="icon"]');
+                if (!link) {
+                    link = document.createElement("link");
+                    link.rel = "icon";
+                    document.head.appendChild(link);
+                }
+                link.type = "image/svg+xml";
+                link.href = "data:image/svg+xml," + encodeURIComponent(svgMarkup);
+            } catch (err) {
+                // Abaikan jika lingkungan membatasi akses link icon
+            }
+        })();
+
+        /* ==========================================================================
+           MAIN APPLICATION CONTROLLER (100% SELF-CONTAINED)
+           ========================================================================== */
+        window.app = (function () {
+            var STORAGE_KEY = "huphub_standalone_v1";
+            var LOCKOUT_MS = 30000;
+            var MAX_FAILED_ATTEMPTS = 3;
+
+            var FLASHCARDS = [
+                { q: "Apa inti dari prinsip desain Hybrid Liquid Glass + Minimal Social?", a: "Memadukan panel kaca transparan terukur dengan kartu konten solid yang kontras dan mudah dibaca." },
+                { q: "Bagaimana sistem XP dan Level bekerja di HupHub?", a: "XP bertambah dari aktivitas belajar, kuis, proyek, dan berbagi konten edukatif secara terarah." },
+                { q: "Apa tujuan utama Perlindungan Usia Remaja (<18 Tahun)?", a: "Menjaga ruang interaksi yang aman dan membatasi gangguan dari kontak asing yang tidak diinginkan." }
+            ];
+
+            var QUIZ_ITEMS = [
+                {
+                    q: "Tagline resmi platform HupHub adalah...",
+                    options: ["Connect. Learn. Explore.", "Scroll. Watch. Repeat.", "Play. Win. Trade."],
+                    answerIndex: 0,
+                    explain: "Benar! Tagline HupHub adalah Connect. Learn. Explore."
+                },
+                {
+                    q: "Jalur mana yang tidak termasuk dalam 3 jalur utama Create Hub?",
+                    options: ["Create Post", "Create Learning", "Create Auction"],
+                    answerIndex: 2,
+                    explain: "Tepat! 3 jalur Create Hub adalah Create Post, Create Learning, dan Create Project."
+                }
+            ];
+
+            var state = {
+                theme: "light",
+                sessionHandle: null,
+                users: [],
+                posts: [],
+                messages: [],
+                channels: { umum: [], belajar: [], "proyek-hobi": [] },
+                notifications: [],
+                failedLogins: {}
+            };
+
+            var me = null;
+            var currentView = "home";
+            var feedTab = "for-you";
+            var profileTab = "posts";
+            var activeChannel = "umum";
+            var activeDmHandle = "";
+            var activeHubPath = "post";
+            var hubPhotoData = "";
+            var fcIndex = 0;
+            var quizIndex = 0;
+            var toastTimer = null;
+
+            /* ---------- Utilities & Safety ---------- */
+            function esc(str) {
+                return String(str == null ? "" : str)
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function stripTags(str) {
+                return String(str == null ? "" : str).replace(/<[^>]*>/g, "").trim();
+            }
+
+            function checkSafety(raw) {
+                var clean = stripTags(raw);
+                var blockedPatterns = ["doxx", "alamat rumah", "nomor nik", "password saya"];
+                var lower = clean.toLowerCase();
+                for (var i = 0; i < blockedPatterns.length; i++) {
+                    if (lower.indexOf(blockedPatterns[i]) !== -1) {
+                        return { ok: false, reason: "Konten terdeteksi berisiko privasi/keamanan.", text: clean };
+                    }
+                }
+                return { ok: true, reason: "", text: clean };
+            }
+
+            function toast(msg, isError) {
+                var box = document.getElementById("toast-box");
+                if (!box) return;
+                box.textContent = String(msg || "");
+                box.style.background = isError ? "#991B1B" : "#191D2A";
+                box.classList.remove("hidden");
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    box.classList.add("hidden");
+                }, 2600);
+            }
+
+            function saveStorage() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (err) {
+                    // Fallback aman jika kuota penyimpanan penuh
+                }
+            }
+
+            function loadStorage() {
+                try {
+                    var raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    var parsed = JSON.parse(raw);
+                    if (!parsed || typeof parsed !== "object") return;
+                    state.theme = parsed.theme === "dark" ? "dark" : "light";
+                    state.sessionHandle = typeof parsed.sessionHandle === "string" ? parsed.sessionHandle : null;
+                    state.users = Array.isArray(parsed.users) ? parsed.users : [];
+                    state.posts = Array.isArray(parsed.posts) ? parsed.posts : [];
+                    state.messages = Array.isArray(parsed.messages) ? parsed.messages : [];
+                    state.channels = (parsed.channels && typeof parsed.channels === "object")
+                        ? {
+                            umum: Array.isArray(parsed.channels.umum) ? parsed.channels.umum : [],
+                            belajar: Array.isArray(parsed.channels.belajar) ? parsed.channels.belajar : [],
+                            "proyek-hobi": Array.isArray(parsed.channels["proyek-hobi"]) ? parsed.channels["proyek-hobi"] : []
+                        }
+                        : { umum: [], belajar: [], "proyek-hobi": [] };
+                    state.notifications = Array.isArray(parsed.notifications) ? parsed.notifications : [];
+                    state.failedLogins = (parsed.failedLogins && typeof parsed.failedLogins === "object") ? parsed.failedLogins : {};
+                } catch (err) {
+                    state.users = [];
+                    state.posts = [];
+                    state.messages = [];
+                    state.notifications = [];
+                }
+            }
+
+            function findUser(handle) {
+                for (var i = 0; i < state.users.length; i++) {
+                    if (state.users[i].handle === handle) return state.users[i];
+                }
+                return null;
+            }
+
+            function otherUsers() {
+                if (!me) return [];
+                return state.users.filter(function (u) {
+                    if (u.handle === me.handle) return false;
+                    if (Array.isArray(me.blocked) && me.blocked.indexOf(u.handle) !== -1) return false;
+                    if (Array.isArray(u.blocked) && u.blocked.indexOf(me.handle) !== -1) return false;
+                    return true;
+                });
+            }
+
+            function awardXp(points) {
+                if (!me) return;
+                var pts = Number(points) || 0;
+                me.xp = Math.max(0, (Number(me.xp) || 0) + pts);
+                me.level = Math.max(1, Math.floor(me.xp / 100) + 1);
+                saveStorage();
+                refreshUserStatsUI();
+            }
+
+            /* ---------- Centralized Avatar Renderer & Sync ---------- */
+            function renderAvatarElement(el, userObj, fallbackName) {
+                if (!el) return;
+                var label = (userObj && userObj.name) ? userObj.name : (fallbackName || "U");
+                var initial = String(label).trim().charAt(0).toUpperCase() || "U";
+                var photo = (userObj && userObj.photoUrl) ? String(userObj.photoUrl) : "";
+                if (photo) {
+                    el.innerHTML = '<img src="' + esc(photo) + '" alt="' + esc(label) + '">';
+                } else {
+                    el.textContent = initial;
+                }
+            }
+
+            function buildAvatarHtml(userObj, fallbackName, sizePx, fontPx) {
+                var label = (userObj && userObj.name) ? userObj.name : (fallbackName || "U");
+                var initial = String(label).trim().charAt(0).toUpperCase() || "U";
+                var photo = (userObj && userObj.photoUrl) ? String(userObj.photoUrl) : "";
+                var sz = sizePx || 36;
+                var fs = fontPx || 14;
+                var inner = photo ? '<img src="' + esc(photo) + '" alt="' + esc(label) + '">' : esc(initial);
+                return '<div class="avatar-circle" style="width: ' + sz + 'px; height: ' + sz + 'px; font-size: ' + fs + 'px;">' + inner + '</div>';
+            }
+
+            function syncAllAvatars() {
+                if (!me) return;
+                renderAvatarElement(document.getElementById("sb-avatar"), me, me.name);
+                renderAvatarElement(document.getElementById("mh-avatar"), me, me.name);
+                renderAvatarElement(document.getElementById("pf-avatar"), me, me.name);
+                renderAvatarElement(document.getElementById("hub-author-avatar"), me, me.name);
+                renderAvatarElement(document.getElementById("ep-avatar"), me, me.name);
+
+                var hubName = document.getElementById("hub-author-name");
+                var hubHandle = document.getElementById("hub-author-handle");
+                if (hubName) hubName.textContent = me.name;
+                if (hubHandle) hubHandle.textContent = me.handle;
+            }
+
+            /* ---------- Theme ---------- */
+            function applyTheme() {
+                var isDark = state.theme === "dark";
+                document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+
+                var setText = function (id, txt) {
+                    var el = document.getElementById(id);
+                    if (el) el.textContent = txt;
+                };
+                setText("auth-theme-icon", isDark ? "\u2600" : "\u263E");
+                setText("auth-theme-label", isDark ? "Light" : "Dark");
+                setText("sb-theme-icon", isDark ? "\u2600" : "\u263E");
+                setText("sb-theme-label", isDark ? "Light Mode" : "Dark Mode");
+            }
+
+            function toggleTheme() {
+                state.theme = state.theme === "dark" ? "light" : "dark";
+                saveStorage();
+                applyTheme();
+            }
+
+            /* ---------- Authentication & Zero-State Account ---------- */
+            function showAuthError(msg) {
+                var box = document.getElementById("auth-error-box");
+                if (!box) return;
+                if (!msg) {
+                    box.textContent = "";
+                    box.classList.add("hidden");
+                } else {
+                    box.textContent = msg;
+                    box.classList.remove("hidden");
+                }
+            }
+
+            function switchAuthTab(mode) {
+                showAuthError("");
+                var isLogin = mode === "login";
+                var tabL = document.getElementById("tab-login");
+                var tabR = document.getElementById("tab-register");
+                var formL = document.getElementById("login-form");
+                var formR = document.getElementById("register-form");
+                if (tabL) tabL.classList.toggle("active", isLogin);
+                if (tabR) tabR.classList.toggle("active", !isLogin);
+                if (formL) formL.classList.toggle("hidden", !isLogin);
+                if (formR) formR.classList.toggle("hidden", isLogin);
+            }
+
+            function togglePasswordVis(inputId, btnEl) {
+                var inp = document.getElementById(inputId);
+                if (!inp) return;
+                var nextType = inp.type === "password" ? "text" : "password";
+                inp.type = nextType;
+                if (btnEl) btnEl.textContent = nextType === "text" ? "Tutup" : "Lihat";
+            }
+
+            function updatePasswordMeter() {
+                var inp = document.getElementById("reg-password");
+                var fill = document.getElementById("reg-strength-fill");
+                var txt = document.getElementById("reg-strength-text");
+                if (!inp || !fill || !txt) return;
+                var val = inp.value || "";
+                if (!val.length) {
+                    fill.style.width = "0%";
+                    fill.style.backgroundColor = "transparent";
+                    txt.textContent = "Bebas tanpa syarat karakter khusus (info kekuatan: kosong)";
+                    return;
+                }
+                var score = Math.min(100, val.length * 12 + (/[A-Z]/.test(val) ? 15 : 0) + (/[0-9]/.test(val) ? 15 : 0) + (/[^A-Za-z0-9]/.test(val) ? 15 : 0));
+                fill.style.width = score + "%";
+                if (score < 40) {
+                    fill.style.backgroundColor = "#5799F8";
+                    txt.textContent = "Info kekuatan: Santai / Singkat (tetap bebas digunakan)";
+                } else if (score < 75) {
+                    fill.style.backgroundColor = "#45C6C0";
+                    txt.textContent = "Info kekuatan: Sedang";
+                } else {
+                    fill.style.backgroundColor = "#7775F8";
+                    txt.textContent = "Info kekuatan: Kuat";
+                }
+            }
+
+            function handleLogin(e) {
+                e.preventDefault();
+                showAuthError("");
+                var idInp = document.getElementById("login-identifier");
+                var pwInp = document.getElementById("login-password");
+                var identifier = (idInp ? idInp.value : "").trim().toLowerCase();
+                var password = pwInp ? pwInp.value : "";
+
+                if (!identifier || !password) {
+                    showAuthError("Masukkan email/@username dan kata sandi.");
+                    return;
+                }
+
+                var lockInfo = state.failedLogins[identifier];
+                if (lockInfo && lockInfo.lockedUntil && Date.now() < lockInfo.lockedUntil) {
+                    var secs = Math.ceil((lockInfo.lockedUntil - Date.now()) / 1000);
+                    showAuthError("Terlalu banyak percobaan gagal. Coba lagi dalam " + secs + " detik.");
+                    return;
+                }
+
+                var matched = null;
+                for (var i = 0; i < state.users.length; i++) {
+                    var u = state.users[i];
+                    var hMatch = u.handle.toLowerCase() === identifier || u.handle.slice(1).toLowerCase() === identifier;
+                    var eMatch = (u.email || "").toLowerCase() === identifier;
+                    if ((hMatch || eMatch) && u.password === password) {
+                        matched = u;
+                        break;
+                    }
+                }
+
+                if (!matched) {
+                    var prev = lockInfo || { count: 0, lockedUntil: 0 };
+                    prev.count += 1;
+                    if (prev.count >= MAX_FAILED_ATTEMPTS) {
+                        prev.lockedUntil = Date.now() + LOCKOUT_MS;
+                        prev.count = 0;
+                        state.failedLogins[identifier] = prev;
+                        saveStorage();
+                        showAuthError("3x gagal masuk. Akun sementara dikunci 30 detik.");
+                    } else {
+                        state.failedLogins[identifier] = prev;
+                        saveStorage();
+                        showAuthError("Kredensial tidak cocok (" + prev.count + "/3 percobaan).");
+                    }
+                    return;
+                }
+
+                delete state.failedLogins[identifier];
+                state.sessionHandle = matched.handle;
+                me = matched;
+                saveStorage();
+                enterApp();
+                toast("Selamat datang kembali, " + me.name + ".");
+            }
+
+            function handleRegister(e) {
+                e.preventDefault();
+                showAuthError("");
+                var rawName = document.getElementById("reg-name").value;
+                var rawHandle = document.getElementById("reg-handle").value;
+                var rawEmail = document.getElementById("reg-email").value;
+                var rawPw = document.getElementById("reg-password").value;
+                var teenMode = Boolean(document.getElementById("reg-teen-mode").checked);
+
+                var safeName = checkSafety(rawName);
+                if (!safeName.ok || !safeName.text) {
+                    showAuthError(safeName.reason || "Nama lengkap wajib diisi.");
+                    return;
+                }
+
+                var cleanHandleCore = stripTags(rawHandle).replace(/^@+/, "").replace(/[^a-zA-Z0-9_]/g, "").toLowerCase();
+                if (!cleanHandleCore) {
+                    showAuthError("Username minimal mengandung huruf atau angka.");
+                    return;
+                }
+                var handle = "@" + cleanHandleCore;
+
+                if (findUser(handle)) {
+                    showAuthError("Username " + handle + " sudah digunakan.");
+                    return;
+                }
+
+                var cleanEmail = stripTags(rawEmail).toLowerCase();
+                if (!cleanEmail || cleanEmail.indexOf("@") === -1) {
+                    showAuthError("Masukkan alamat email yang valid.");
+                    return;
+                }
+
+                // Kebebasan penuh pembuatan kata sandi: hanya memastikan tidak kosong
+                if (!rawPw || rawPw.length < 1) {
+                    showAuthError("Kata sandi tidak boleh kosong.");
+                    return;
+                }
+
+                var newUser = {
+                    name: safeName.text,
+                    handle: handle,
+                    email: cleanEmail,
+                    password: rawPw,
+                    photoUrl: "",
+                    bio: "",
+                    teenMode: teenMode,
+                    xp: 0,
+                    level: 1,
+                    followers: [],
+                    following: [],
+                    savedPosts: [],
+                    blocked: []
+                };
+
+                state.users.push(newUser);
+                state.sessionHandle = newUser.handle;
+                me = newUser;
+                saveStorage();
+                enterApp();
+                toast("Akun " + me.handle + " siap (mulai dari 0).");
+            }
+
+            function logout() {
+                state.sessionHandle = null;
+                me = null;
+                saveStorage();
+                var shell = document.getElementById("app-shell");
+                var botNav = document.getElementById("mobile-bottom-nav");
+                var authSec = document.getElementById("auth-screen");
+                if (shell) shell.classList.add("hidden");
+                if (botNav) botNav.classList.add("hidden");
+                if (authSec) authSec.classList.remove("hidden");
+                switchAuthTab("login");
+            }
+
+            function enterApp() {
+                if (!me) return;
+                var authSec = document.getElementById("auth-screen");
+                var shell = document.getElementById("app-shell");
+                var botNav = document.getElementById("mobile-bottom-nav");
+                if (authSec) authSec.classList.add("hidden");
+                if (shell) shell.classList.remove("hidden");
+                if (botNav) botNav.classList.remove("hidden");
+
+                refreshUserStatsUI();
+                goToView(currentView || "home");
+            }
+
+            /* ---------- Navigation & View Rendering ---------- */
+            function goToView(viewName) {
+                currentView = viewName || "home";
+                var views = ["home", "explore", "learn", "communities", "messages", "notifications", "profile"];
+                for (var i = 0; i < views.length; i++) {
+                    var vEl = document.getElementById("view-" + views[i]);
+                    if (vEl) vEl.classList.toggle("hidden", views[i] !== currentView);
+                }
+
+                var navBtns = document.querySelectorAll("[data-nav]");
+                for (var j = 0; j < navBtns.length; j++) {
+                    navBtns[j].classList.toggle("active", navBtns[j].getAttribute("data-nav") === currentView);
+                }
+
+                syncAllAvatars();
+
+                if (currentView === "home") {
+                    renderStories();
+                    renderFeed();
+                } else if (currentView === "explore") {
+                    renderExplore();
+                } else if (currentView === "learn") {
+                    renderLearn();
+                } else if (currentView === "communities") {
+                    renderChannel();
+                } else if (currentView === "messages") {
+                    renderDm();
+                } else if (currentView === "notifications") {
+                    renderNotifications();
+                } else if (currentView === "profile") {
+                    renderProfileTab();
+                }
+            }
+
+            function refreshUserStatsUI() {
+                if (!me) return;
+                syncAllAvatars();
+
+                var setText = function (id, val) {
+                    var el = document.getElementById(id);
+                    if (el) el.textContent = String(val);
+                };
+
+                var myPostsCount = state.posts.filter(function (p) { return p.handle === me.handle; }).length;
+                var myDmCount = state.messages.filter(function (m) { return m.from === me.handle || m.to === me.handle; }).length;
+
+                setText("sb-user-name", me.name);
+                setText("sb-user-handle", me.handle);
+                setText("pf-name", me.name);
+                setText("pf-handle", me.handle);
+                setText("pf-bio", me.bio && me.bio.trim() ? me.bio : "Belum ada bio.");
+                setText("pf-level", me.level || 1);
+                setText("pf-xp", me.xp || 0);
+                setText("learn-level", me.level || 1);
+                setText("learn-xp", me.xp || 0);
+
+                setText("stat-posts", myPostsCount);
+                setText("stat-followers", Array.isArray(me.followers) ? me.followers.length : 0);
+                setText("stat-following", Array.isArray(me.following) ? me.following.length : 0);
+                setText("stat-dms", myDmCount);
+                setText("dm-count-badge", myDmCount);
+
+                var teenBadge = document.getElementById("pf-teen-badge");
+                if (teenBadge) teenBadge.classList.toggle("hidden", !me.teenMode);
+            }
+
+            /* ---------- Home Feed & Interactions ---------- */
+            function setFeedTab(tab) {
+                feedTab = tab === "following" ? "following" : "for-you";
+                var t1 = document.getElementById("feed-tab-for-you");
+                var t2 = document.getElementById("feed-tab-following");
+                if (t1) t1.classList.toggle("active", feedTab === "for-you");
+                if (t2) t2.classList.toggle("active", feedTab === "following");
+                renderFeed();
+            }
+
+            function renderStories() {
+                var strip = document.getElementById("stories-bar");
+                if (!strip || !me) return;
+                var peers = otherUsers();
+                var html =
+                    '<button type="button" class="story-btn" onclick="window.app.openCreateHub(\'post\')">' +
+                    '<div class="story-ring"><div class="avatar-circle" style="width: 50px; height: 50px; font-size: 18px;">+</div></div>' +
+                    '<span class="story-name">Buat Post</span>' +
+                    '</button>';
+
+                for (var i = 0; i < peers.length; i++) {
+                    var u = peers[i];
+                    html +=
+                        '<button type="button" class="story-btn" onclick="window.app.openDmWith(\'' + esc(u.handle) + '\')">' +
+                        '<div class="story-ring">' + buildAvatarHtml(u, u.name, 50, 17) + '</div>' +
+                        '<span class="story-name">' + esc(u.name) + '</span>' +
+                        '</button>';
+                }
+                strip.innerHTML = html;
+            }
+
+            function renderFeed() {
+                var box = document.getElementById("feed-list");
+                if (!box || !me) return;
+
+                var list = state.posts.filter(function (p) {
+                    if (Array.isArray(me.blocked) && me.blocked.indexOf(p.handle) !== -1) return false;
+                    if (feedTab === "following") {
+                        return p.handle === me.handle || (Array.isArray(me.following) && me.following.indexOf(p.handle) !== -1);
+                    }
+                    return true;
+                });
+
+                if (!list.length) {
+                    box.innerHTML =
+                        '<div class="solid-card" style="padding: 28px 18px; text-align: center;">' +
+                        '<div style="font-size: 15px; font-weight: 800; margin-bottom: 6px;">Belum ada postingan di feed</div>' +
+                        '<p style="font-size: 12.5px; color: var(--text-sub); margin-bottom: 14px;">Mulai dari 0 — buat postingan, materi belajar, atau proyek pertamamu di Create Hub.</p>' +
+                        '<button type="button" class="btn-primary" onclick="window.app.openCreateHub(\'post\')">+ Buat Konten Pertama</button>' +
+                        '</div>';
+                    return;
+                }
+
+                var html = "";
+                for (var i = 0; i < list.length; i++) {
+                    var item = list[i];
+                    var authorObj = findUser(item.handle) || (item.handle === me.handle ? me : null);
+                    var isMine = item.handle === me.handle;
+                    var isLiked = Array.isArray(item.likes) && item.likes.indexOf(me.handle) !== -1;
+                    var isSaved = Array.isArray(me.savedPosts) && me.savedPosts.indexOf(item.id) !== -1;
+                    var isFollowing = Array.isArray(me.following) && me.following.indexOf(item.handle) !== -1;
+
+                    html += '<article class="post-box solid-card">' +
+                        '<div class="post-top">' +
+                        '<div style="display: flex; align-items: center; gap: 10px; min-width: 0;">' +
+                        buildAvatarHtml(authorObj, item.author, 38, 14) +
+                        '<div style="min-width: 0;">' +
+                        '<div style="font-size: 13.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">' + esc(item.author) + '</div>' +
+                        '<div style="font-size: 11px; color: var(--text-sub);">' + esc(item.handle) + ' &bull; ' + esc(item.topic) + '</div>' +
+                        '</div>' +
+                        '</div>' +
+                        '<div style="display: flex; align-items: center; gap: 6px;">' +
+                        '<span class="badge-tag">' + esc(item.pathLabel || "Post") + '</span>' +
+                        (!isMine
+                            ? '<button type="button" class="btn-pastel" style="padding: 5px 10px; font-size: 11.5px;" onclick="window.app.toggleFollow(\'' + esc(item.handle) + '\')">' + (isFollowing ? "Mengikuti" : "Follow") + '</button>' +
+                              '<button type="button" class="btn-pastel" style="padding: 5px 8px; font-size: 11px;" onclick="window.app.blockUser(\'' + esc(item.handle) + '\')" title="Blokir">Blokir</button>'
+                            : '') +
+                        '</div>' +
+                        '</div>';
+
+                    if (item.title) {
+                        html += '<div style="font-size: 15px; font-weight: 800; margin-bottom: 4px;">' + esc(item.title) + '</div>';
+                    }
+                    html += '<p style="font-size: 13.5px; white-space: pre-line;">' + esc(item.body) + '</p>';
+
+                    if (item.photoUrl) {
+                        html += '<img src="' + esc(item.photoUrl) + '" alt="Lampiran postingan" class="post-media-img">';
+                    }
+
+                    var likeCount = Array.isArray(item.likes) ? item.likes.length : 0;
+                    var cmtCount = Array.isArray(item.comments) ? item.comments.length : 0;
+
+                    html += '<div class="post-actions">' +
+                        '<button type="button" class="act-btn ' + (isLiked ? "liked" : "") + '" onclick="window.app.toggleLike(\'' + esc(item.id) + '\')">&#9829; <span>' + likeCount + '</span></button>' +
+                        '<button type="button" class="act-btn" onclick="window.app.focusComment(\'' + esc(item.id) + '\')">&#128172; <span>' + cmtCount + '</span></button>' +
+                        (!isMine
+                            ? '<button type="button" class="act-btn" onclick="window.app.openDmWith(\'' + esc(item.handle) + '\')">&#9993; <span>DM</span></button>'
+                            : '') +
+                        '<button type="button" class="act-btn ' + (isSaved ? "saved" : "") + '" onclick="window.app.toggleSave(\'' + esc(item.id) + '\')">' + (isSaved ? "Tersimpan" : "Simpan") + '</button>' +
+                        '</div>';
+
+                    if (Array.isArray(item.comments) && item.comments.length > 0) {
+                        html += '<div style="margin-top: 9px; padding: 9px 12px; border-radius: 16px; background: var(--input-bg); display: flex; flex-direction: column; gap: 6px;">';
+                        for (var c = 0; c < item.comments.length; c++) {
+                            var cm = item.comments[c];
+                            var cmAcc = findUser(cm.handle) || (cm.handle === me.handle ? me : null);
+                            html += '<div style="display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--input-color);">' +
+                                buildAvatarHtml(cmAcc, cm.user, 22, 10) +
+                                '<span><strong>' + esc(cm.user) + ':</strong> ' + esc(cm.text) + '</span></div>';
+                        }
+                        html += '</div>';
+                    }
+
+                    html += '<form onsubmit="window.app.addComment(event, \'' + esc(item.id) + '\')" style="display: flex; gap: 7px; margin-top: 10px;">' +
+                        '<input id="cmt-input-' + esc(item.id) + '" type="text" class="field-input" style="padding: 8px 12px; font-size: 12.5px;" placeholder="Tulis komentar..." required>' +
+                        '<button type="submit" class="btn-pastel" style="padding: 8px 13px; font-size: 12px;">Kirim</button>' +
+                        '</form></article>';
+                }
+
+                box.innerHTML = html;
+            }
+
+            function findPostById(postId) {
+                for (var i = 0; i < state.posts.length; i++) {
+                    if (state.posts[i].id === postId) return state.posts[i];
+                }
+                return null;
+            }
+
+            function toggleLike(postId) {
+                var p = findPostById(postId);
+                if (!p || !me) return;
+   
