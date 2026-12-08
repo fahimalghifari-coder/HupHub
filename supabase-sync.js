@@ -1,6 +1,6 @@
 (function () {
     var SUPABASE_URL = "https://iqqtmobokznusgzaccas.supabase.co";
-    var SUPABASE_PUBLISHABLE_KEY = "YOUR-PUBLISHABLE-KEY";
+    var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_QvXoQeKxT1SRtUWUiECg4Q_El8MIZV0";
 
     function isConfigured() {
         return (
