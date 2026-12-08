@@ -1,12 +1,12 @@
 (function () {
-    var SUPABASE_URL = "https://iqqtmobokznusgzaccas.supabase.co";
+    var SUPABASE_URL = "https://xqqtmobokznusgzaccas.supabase.co/rest/v1/";
     var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_QvXoQeKxT1SRtUWUiECg4Q_El8MIZV0";
 
     function isConfigured() {
         return (
             Boolean(SUPABASE_URL) &&
             Boolean(SUPABASE_PUBLISHABLE_KEY) &&
-            SUPABASE_PUBLISHABLE_KEY.indexOf("YOUR-PUBLISHABLE-KEY") === -1
+            SUPABASE_PUBLISHABLE_KEY.indexOf("sb_publishable_QvXoQeKxT1SRtUWUiECg4Q_El8MIZV0") === -1
         );
     }
 
