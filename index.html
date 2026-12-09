@@ -1947,6 +1947,19 @@
                 refreshUserStatsUI();
                 goToView(currentView || "home");
             }
+            function toggleMobileDrawer(forceState) {
+    var drawer = document.getElementById("mobile-slide-drawer");
+    var backdrop = document.getElementById("mobile-drawer-backdrop");
+    if (!drawer || !backdrop) return;
+
+    var shouldOpen = typeof forceState === "boolean"
+        ? forceState
+        : !drawer.classList.contains("open");
+
+    drawer.classList.toggle("open", shouldOpen);
+    backdrop.classList.toggle("open", shouldOpen);
+    drawer.setAttribute("aria-hidden", shouldOpen ? "false" : "true");
+}
 
             function goToView(viewName) {
                 currentView = viewName || "home";
