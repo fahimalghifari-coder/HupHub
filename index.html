@@ -1624,12 +1624,16 @@
                 }, 2600);
             }
 
-            function saveStorage() {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                } catch (err) {}
-            }
-
+           function saveStorage() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (err) {
+    console.warn("saveStorage gagal:", err);
+    if (typeof toast === "function") {
+      toast("Gagal menyimpan ke penyimpanan lokal (kuota penuh atau error).", true);
+    }
+  }
+}
             function loadStorage() {
                 try {
                     var raw = localStorage.getItem(STORAGE_KEY);
