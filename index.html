@@ -1001,8 +1001,8 @@
     <div id="app-shell" class="hidden">
         <header class="mobile-header glass-panel">
             <div style="display: flex; align-items: center; gap: 9px; min-width: 0;">
-                <svg class="hh-logo-svg" width="32" height="32" viewBox="0 0 100 100" aria-label="Logo HupHub">
-                    <defs>
+                <button type="button" onclick="window.app.toggleMobileDrawer()" aria-label="Buka Menu" style="width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.12); color: inherit; font-size: 17px; cursor: pointer; flex-shrink: 0;">&#9776;</button>
+               <svg class="hh-logo-svg" width="32" height="32" viewBox="0 0 100 100" aria-label="Logo HupHub" onclick="window.app.toggleMobileDrawer()" style="cursor: pointer;">                    <defs>
                         <linearGradient id="hhGrad_mob_top" x1="12%" y1="15%" x2="88%" y2="88%">
                             <stop offset="0%" stop-color="#A78BFA"/>
                             <stop offset="42%" stop-color="#7775F8"/>
@@ -1369,6 +1369,46 @@
         <span>&#128100;</span><span>Profile</span>
     </button>
 </nav>
+    <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" onclick="window.app.toggleMobileDrawer(false)"></div>
+
+<aside id="mobile-slide-drawer" class="mobile-slide-drawer" aria-label="Menu Navigasi Mobile" aria-hidden="true">
+    <div>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.16);">
+            <button type="button" onclick="window.app.goToView('home'); window.app.toggleMobileDrawer(false);" style="display: flex; align-items: center; gap: 10px; background: none; border: none; color: inherit; padding: 0; text-align: left; cursor: pointer;">
+                <span style="font-size: 20px;">&#9889;</span>
+                <div>
+                    <div style="font-size: 16px; font-weight: 800; line-height: 1.1;">HupHub</div>
+                    <div style="font-size: 10px; opacity: 0.75; font-weight: 600;">Server ID-1 &bull; Jakarta</div>
+                </div>
+            </button>
+            <button type="button" class="m-drawer-close" onclick="window.app.toggleMobileDrawer(false)" aria-label="Tutup Menu">&times;</button>
+        </div>
+
+        <nav class="mobile-drawer-nav" aria-label="Navigasi Vertikal Mobile">
+            <button type="button" class="m-drawer-btn active" data-nav="home" onclick="window.app.goToView('home'); window.app.toggleMobileDrawer(false);">
+                <span>&#127968;</span><span>Home</span>
+            </button>
+            <button type="button" class="m-drawer-btn" data-nav="explore" onclick="window.app.goToView('explore'); window.app.toggleMobileDrawer(false);">
+                <span>&#129517;</span><span>Explore</span>
+            </button>
+            <button type="button" class="m-drawer-btn" data-nav="learn" onclick="window.app.goToView('learn'); window.app.toggleMobileDrawer(false);">
+                <span>&#127891;</span><span>Learn</span>
+            </button>
+            <button type="button" class="m-drawer-btn" data-nav="communities" onclick="window.app.goToView('communities'); window.app.toggleMobileDrawer(false);">
+                <span>&#128101;</span><span>Communities</span>
+            </button>
+            <button type="button" class="m-drawer-btn" data-nav="messages" onclick="window.app.goToView('messages'); window.app.toggleMobileDrawer(false);">
+                <span>&#9993;</span><span>Messages</span>
+            </button>
+            <button type="button" class="m-drawer-btn" data-nav="notifications" onclick="window.app.goToView('notifications'); window.app.toggleMobileDrawer(false);">
+                <span>&#128276;</span><span>Notifications</span>
+            </button>
+            <button type="button" class="m-drawer-btn" data-nav="profile" onclick="window.app.goToView('profile'); window.app.toggleMobileDrawer(false);">
+                <span>&#128100;</span><span>Profile</span>
+            </button>
+        </nav>
+    </div>
+</aside>
     <div id="modal-create-hub" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="hub-modal-title">
         <div class="modal-card glass-panel">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px;">
