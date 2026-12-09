@@ -2414,6 +2414,48 @@
                     box.innerHTML = '<div style="margin: auto; text-align: center; font-size: 12px; color: var(--text-sub);">Belum ada pesan di #' + esc(activeChannel) + '. Mulai diskusi pertamamu!</div>';
                     return;
                 }
+                function createCustomChannel() {
+    var rawName = prompt("Nama channel baru (contoh: desain-ui atau musik):");
+    if (!rawName) return;
+
+    var slug = rawName
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9\s-]/g, "")
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-");
+
+    if (!slug) return;
+
+    if (!state.channels || typeof state.channels !== "object") {
+        state.channels = {};
+    }
+    if (!Array.isArray(state.channels[slug])) {
+        state.channels[slug] = [];
+    }
+
+    var container = document.querySelector('#view-communities [data-channel="proyek-hobi"]');
+    var bar = container ? container.parentElement : null;
+
+    if (bar && !bar.querySelector('[data-channel="' + slug + '"]')) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-pastel";
+        btn.setAttribute("data-channel", slug);
+        btn.textContent = "#" + slug;
+        btn.onclick = function () {
+            selectChannel(slug, btn);
+        };
+        bar.insertBefore(btn, bar.lastElementChild);
+    }
+
+    if (typeof saveStorage === "function") {
+        saveStorage();
+    }
+
+    var targetBtn = bar ? bar.querySelector('[data-channel="' + slug + '"]') : null;
+    selectChannel(slug, targetBtn);
+}
 
                 var html = "";
                 for (var i = 0; i < list.length; i++) {
