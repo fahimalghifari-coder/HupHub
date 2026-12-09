@@ -2931,7 +2931,14 @@
                 logout: logout,
                 goToView: goToView,
                 toggleMobileDrawer: toggleMobileDrawer,
-                createCustomChannel: createCustomChannel,
+               createCustomChannel: function () {
+    if (typeof window.createCustomChannel === "function") {
+        return window.createCustomChannel();
+    }
+    if (typeof createCustomChannel === "function") {
+        return createCustomChannel();
+    }
+},
                 setFeedTab: setFeedTab,
                 toggleLike: toggleLike,
                 focusComment: focusComment,
